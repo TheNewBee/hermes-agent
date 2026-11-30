@@ -2997,18 +2997,25 @@ def _repair_timezone_shifted_cron(d: _DueJob) -> bool:
     """Repair a cron job whose stored offset no longer matches now's (TZ migration).
 
     next_run_at is an absolute instant but the expr means local wall clock, so a TZ change can make
-    it look due hours early. If the stored wall clock is still in the future, recompute so we fire
-    at the intended local time. True when re-anchored (caller skips this tick). TRADE-OFF: a DST
-    offset change meeting the same conditions SKIPS the pending occurrence; accepted as rare."""
+    it look due hours early (or late). If the stored wall clock is still in the future, recompute so
+    we fire at the intended local time. Runs before the instant is due too, so a value written
+    under a foreign offset (a WSL process that inherited the Windows zone) is corrected while the
+    intended occurrence is still ahead. Never re-anchors a due instant that is a legal occurrence in
+    the current zone: it is the same absolute instant, so it fires. True when re-anchored (caller
+    skips this tick)."""
     now = d.scan.now
     if not (
-        _instant_at_or_before(d.next_run_dt, now)
-        and _timezone_offset_mismatch(d.raw_next_run_dt, now)
+        _timezone_offset_mismatch(d.raw_next_run_dt, now)
         and _stored_wall_clock_is_future(d.raw_next_run_dt, now)
     ):
         return False
+    due = _instant_at_or_before(d.next_run_dt, now)
+    if due and _cron_next_run_matches_expr(d.schedule, d.next_run_dt):
+        return False
     new_next = d.recompute_next()
-    if not new_next:
+    # Aware equality compares instants: a not-yet-due value that already is the next occurrence
+    # here only differs in representation.
+    if not new_next or (not due and datetime.fromisoformat(new_next) == d.next_run_dt):
         return False
     logger.info(
         "Job '%s' next_run_at offset changed (%s -> %s). "
