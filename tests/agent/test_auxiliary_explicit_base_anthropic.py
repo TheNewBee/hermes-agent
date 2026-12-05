@@ -19,6 +19,7 @@ the rewrite on ``api_mode``; this makes the explicit-base branch consistent.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

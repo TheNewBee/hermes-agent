@@ -1,5 +1,6 @@
 """Tests for agent/context_compressor.py — compression logic, thresholds, and fallbacks."""
 
+import run_agent  # noqa: F401
 import json
 import re
 import sqlite3

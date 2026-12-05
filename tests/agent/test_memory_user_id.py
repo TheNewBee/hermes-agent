@@ -4,6 +4,7 @@ Verifies that gateway user_id flows from AIAgent -> MemoryManager -> plugins,
 so each gateway user gets their own memory bucket instead of sharing a static one.
 """
 
+import run_agent  # noqa: F401
 import json
 from unittest.mock import MagicMock, patch
 

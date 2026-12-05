@@ -26,6 +26,7 @@ See: https://github.com/NousResearch/hermes-agent/issues/27344
 from __future__ import annotations
 
 
+import run_agent  # noqa: F401
 from agent.error_classifier import FailoverReason, classify_api_error
 
 

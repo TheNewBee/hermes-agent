@@ -25,6 +25,7 @@ summarizer instead.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import os
 from pathlib import Path

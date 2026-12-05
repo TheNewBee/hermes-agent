@@ -1,3 +1,4 @@
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from typing import Any
 

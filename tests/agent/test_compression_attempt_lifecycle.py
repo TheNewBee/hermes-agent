@@ -19,6 +19,7 @@ collapsed lean compaction to one auxiliary request per attempt:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import os
 import threading

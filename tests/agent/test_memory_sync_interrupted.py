@@ -17,6 +17,7 @@ These tests exercise the helper directly on a bare ``AIAgent`` built
 via ``__new__`` so the full ``run_conversation`` machinery isn't needed
 — the method is pure logic and three state arguments.
 """
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock
 
 

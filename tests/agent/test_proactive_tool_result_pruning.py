@@ -9,6 +9,7 @@ the old tool outputs ride in history and are re-sent verbatim every turn.
 Mirrors the construction/patching conventions in test_context_compressor.py.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import (

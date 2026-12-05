@@ -12,6 +12,7 @@ not Chat Completions vs Responses frame shapes.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import os
 import time

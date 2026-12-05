@@ -1,5 +1,6 @@
 """A replayed merged row keeps the unanswered request and exact wire sidecar."""
 
+import run_agent  # noqa: F401
 from agent.agent_runtime_helpers import repair_message_sequence
 from agent.session_persistence import SessionPersistenceMixin, _db_flush_row
 

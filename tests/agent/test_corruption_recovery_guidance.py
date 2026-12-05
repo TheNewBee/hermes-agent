@@ -14,6 +14,7 @@ The fix adds:
 3. Improved "corrupt" cause wording in _format_turn_completion_explanation
    with the full recovery path (hermes doctor, sqlite3 .recover, backups)
 """
+import run_agent  # noqa: F401
 
 
 

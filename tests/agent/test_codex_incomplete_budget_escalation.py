@@ -6,6 +6,7 @@ configured cap the escalation seeds from the ceiling the provider reported."""
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

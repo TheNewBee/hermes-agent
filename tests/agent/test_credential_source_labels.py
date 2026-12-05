@@ -9,6 +9,7 @@ No test may let the display path call the callable: that would mint a token just
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sys
 from datetime import datetime
 from types import SimpleNamespace

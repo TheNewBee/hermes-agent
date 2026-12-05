@@ -7,6 +7,7 @@ persisted transcript is two coherent responses interleaved token-by-token.
 These tests exercise the real ``AIAgent`` guard helpers and the streaming
 consume-loop, asserting that exactly one writer ever reaches the turn.
 """
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch

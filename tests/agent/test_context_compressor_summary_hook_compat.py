@@ -1,5 +1,6 @@
 """Compatibility coverage for third-party summary hook overrides."""
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.context_compressor import ContextCompressor

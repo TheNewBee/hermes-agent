@@ -17,6 +17,7 @@ the persistence boundary, and uses an OAuth-callback-style URL to prove
 redaction deliberately passes through.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

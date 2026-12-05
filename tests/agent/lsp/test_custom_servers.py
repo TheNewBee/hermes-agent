@@ -1,6 +1,7 @@
 """Config-declared LSP servers (``lsp.servers.<id>`` with ``extensions``) route files and spawn like built-ins."""
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import os
 import subprocess

@@ -19,6 +19,7 @@ protected head + tail (#99477: ~15 real turns stored as 3,814 rows, the first
 user message repeated 893 times).
 """
 
+import run_agent  # noqa: F401
 import contextlib
 import os
 import tempfile

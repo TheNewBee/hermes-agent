@@ -10,6 +10,7 @@ the final list; when it cannot, the keys are omitted and hosts fail closed.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

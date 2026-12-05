@@ -11,6 +11,7 @@ forever-chats, gateway channels). New contract:
 3. plugin sections re-render at the same boundary; a RAISING plugin falls
    back to its last good bytes (fail-open), never silently vanishes
 """
+import run_agent  # noqa: F401
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch

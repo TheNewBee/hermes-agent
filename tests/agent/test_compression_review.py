@@ -19,6 +19,7 @@ Covers:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import concurrent.futures
 import threading
 import time

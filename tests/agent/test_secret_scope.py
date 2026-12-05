@@ -1,4 +1,5 @@
 """Tests for the profile-scoped credential primitive (Workstream A / Phase 2)."""
+import run_agent  # noqa: F401
 import pytest
 
 from agent import secret_scope as ss

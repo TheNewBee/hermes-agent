@@ -15,6 +15,7 @@ The fix adds two safeguards:
    fires without burning anti-thrash strikes on transcript-shape facts.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import time

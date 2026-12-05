@@ -14,6 +14,7 @@ These tests cover the guard added to ``interruptible_streaming_api_call``:
 The harness mirrors tests/agent/test_anthropic_stream_pool_cleanup.py.
 """
 
+import run_agent  # noqa: F401
 import threading
 
 import httpx

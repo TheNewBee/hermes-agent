@@ -1,4 +1,5 @@
 """File previews may not cancel SQLite's live POSIX locks (including WAL sidecars)."""
+import run_agent  # noqa: F401
 import asyncio
 import os
 from pathlib import Path

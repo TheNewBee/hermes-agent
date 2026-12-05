@@ -9,6 +9,7 @@ those no-op claims: nothing committed, the session stayed over threshold and
 re-triggered compression every turn.
 """
 
+import run_agent  # noqa: F401
 import copy
 from pathlib import Path
 from unittest.mock import patch

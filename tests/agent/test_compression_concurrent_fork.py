@@ -28,6 +28,7 @@ fixture deterministically produces 2 children; with the lock, exactly 1.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import json
 import os

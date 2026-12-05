@@ -5,6 +5,7 @@ that can't encode non-ASCII characters in API request payloads.
 """
 
 
+import run_agent  # noqa: F401
 from agent.message_sanitization import _strip_non_ascii, _sanitize_messages_non_ascii, _sanitize_structure_non_ascii, _sanitize_tools_non_ascii, _sanitize_messages_surrogates, sanitize_outbound_kwargs
 
 

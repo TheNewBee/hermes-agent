@@ -9,6 +9,7 @@ preconditions that reach the compression call.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import time
 from types import SimpleNamespace
 

@@ -1,5 +1,6 @@
 """Behavior contracts for memory-provider context in compression prompts."""
 
+import run_agent  # noqa: F401
 import json
 
 from unittest.mock import MagicMock, patch

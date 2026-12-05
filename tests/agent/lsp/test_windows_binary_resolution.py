@@ -1,6 +1,7 @@
 """Windows binary resolution must prefer the runnable ``.cmd``/``.exe``/``.bat`` wrapper over npm's
 POSIX ``#!/bin/sh`` shim, which shares the bare name and fails ``CreateProcess`` with WinError 193."""
 
+import run_agent  # noqa: F401
 import os
 import subprocess
 from pathlib import Path

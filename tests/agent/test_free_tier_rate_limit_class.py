@@ -1,6 +1,7 @@
 """Every free-tier refusal offers sign-in: any anonymous 429 (reason or not) and a 402 from the
 welcome host classify as a welcome refusal; a signed-in account's identical response does not."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import httpx

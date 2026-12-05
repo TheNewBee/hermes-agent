@@ -5,6 +5,7 @@ model" and re-hit the same bad route forever; the resolved model is also recorde
 user-visible warning names it instead of only appearing in errors.log.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 from agent.context_compressor import ContextCompressor

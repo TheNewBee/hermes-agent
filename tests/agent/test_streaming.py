@@ -3,6 +3,7 @@
 Tests the unified streaming API call, delta callbacks, tool-call
 suppression, provider fallback, and CLI streaming display.
 """
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch

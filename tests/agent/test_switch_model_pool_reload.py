@@ -16,6 +16,7 @@ defensive mismatch guard in ``recover_with_credential_pool`` intact while
 making it impossible for a legitimate same-call switch to trip the guard.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

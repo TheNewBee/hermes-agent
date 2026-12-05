@@ -1,5 +1,6 @@
 """Contract tests for the public plugin subagent lifecycle API."""
 
+import run_agent  # noqa: F401
 import threading
 import time
 from types import SimpleNamespace

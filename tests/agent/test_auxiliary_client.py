@@ -1,5 +1,6 @@
 """Tests for agent.auxiliary_client resolution chain, provider overrides, and model overrides."""
 
+import run_agent  # noqa: F401
 import base64
 import json
 import logging

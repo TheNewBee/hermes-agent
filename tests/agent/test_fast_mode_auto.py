@@ -1,5 +1,6 @@
 """Bounded /fast auto|cold windows and the shared route-aware gate."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 from agent import fast_mode

@@ -1,4 +1,5 @@
 """Tests for AIAgent provider=meta host-mandated api_mode."""
+import run_agent  # noqa: F401
 
 
 

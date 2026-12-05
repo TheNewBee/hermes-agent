@@ -5,6 +5,7 @@ worktree is an unbounded leak (multi-GiB tsserver heaps for trees that no longer
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import shutil
 import subprocess
 import sys

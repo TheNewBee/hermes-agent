@@ -1,5 +1,6 @@
 """Truncation retries must send a larger output budget than the failed request (#72770),
 without exceeding the model's known output limit (#79715)."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

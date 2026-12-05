@@ -16,6 +16,7 @@ ContextVar resolves to the child id (get_session_env / HERMES_SESSION_ID).
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import os
 import threading

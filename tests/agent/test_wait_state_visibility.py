@@ -10,6 +10,7 @@ gateway's "⏳ Working — N min" heartbeat includes).
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sys
 import types
 

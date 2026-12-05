@@ -7,6 +7,7 @@ the owner functions' behavior (including byte-exact hash outputs — they feed
 prompt-cache keys) and verify the legacy entry points still delegate here.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

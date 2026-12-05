@@ -7,6 +7,7 @@ Azure session onto the public entry on a 429 would send its traffic — and the 
 wrong host. Rotation must be vetoed exactly like a rotation that yields nothing.
 """
 
+import run_agent  # noqa: F401
 from agent.agent_runtime_helpers import recover_with_credential_pool
 from agent.credential_pool import CredentialPool, PooledCredential
 

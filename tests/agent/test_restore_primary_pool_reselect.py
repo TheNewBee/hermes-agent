@@ -8,6 +8,7 @@ construction-time snapshot. The next turn immediately hits the same error,
 exhausting remaining entries and falling through to cross-provider fallback.
 """
 
+import run_agent  # noqa: F401
 import time
 from unittest.mock import MagicMock
 

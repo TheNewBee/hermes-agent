@@ -1,5 +1,6 @@
 """Recovery for legacy compression parents with no continuation child."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 from agent.conversation_compression import recover_rotated_compression_session

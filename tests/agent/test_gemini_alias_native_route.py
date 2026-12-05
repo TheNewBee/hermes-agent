@@ -1,4 +1,5 @@
 """Provider aliases preserve the native-vs-compatible client boundary."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 from openai import OpenAI

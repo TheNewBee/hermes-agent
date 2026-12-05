@@ -1,4 +1,5 @@
 """Empty-response fallback hop refunds its API call (#77305)."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

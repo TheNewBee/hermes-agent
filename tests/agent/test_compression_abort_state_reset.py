@@ -16,6 +16,7 @@ empty-transcript returns — so every abort path leaves the attempt outcome
 ``None`` and callers retain the previous flush baseline.
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

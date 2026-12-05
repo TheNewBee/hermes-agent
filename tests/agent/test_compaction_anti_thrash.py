@@ -30,6 +30,7 @@ Two subtleties this pins:
   and disables compaction on a healthy session.
   ``test_no_false_positive_under_tokenizer_skew``.
 """
+import run_agent  # noqa: F401
 import time
 
 import pytest

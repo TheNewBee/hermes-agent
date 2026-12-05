@@ -9,6 +9,7 @@ the setup message; named providers fell through to the "no API key was found" on
 name the exhausted pool, its provider and its last error code.
 """
 
+import run_agent  # noqa: F401
 import json
 import time
 from types import SimpleNamespace

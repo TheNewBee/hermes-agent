@@ -4,6 +4,7 @@ The exact normalized rejection benches only (credential, model) and hands the ne
 back; every other 400 stays a plain request failure. Once every entry rejects the model, the
 single-credential handling from #106475 takes over.
 """
+import run_agent  # noqa: F401
 import json
 import time
 import types

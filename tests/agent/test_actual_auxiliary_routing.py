@@ -1,5 +1,6 @@
 """Actual background tasks exercise the same configured route as foreground chat."""
 
+import run_agent  # noqa: F401
 import asyncio
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json

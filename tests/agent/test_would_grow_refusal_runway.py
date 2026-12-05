@@ -22,6 +22,7 @@ same targeted restore the rotation-failure rollback already performed.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import os
 from pathlib import Path
 from unittest.mock import patch

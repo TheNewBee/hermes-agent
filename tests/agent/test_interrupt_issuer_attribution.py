@@ -6,6 +6,7 @@ the published ``_tool_interrupt_reason`` is the single source the exit reason is
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import logging
 import threading
 

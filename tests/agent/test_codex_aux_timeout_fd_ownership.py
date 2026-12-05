@@ -12,6 +12,7 @@ flush then writes an application-data record into that database file
 ``close()`` is not, so it belongs to the owning thread.
 """
 
+import run_agent  # noqa: F401
 import threading
 import time
 from types import SimpleNamespace

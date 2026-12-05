@@ -25,6 +25,7 @@ Covered:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from typing import cast
 from unittest.mock import MagicMock
 

@@ -6,6 +6,7 @@ same way. Regression coverage for #29086 (WebUI session permanently stuck
 because the dangling tool-call tail was replayed on every resume).
 """
 
+import run_agent  # noqa: F401
 from agent.replay_cleanup import (
     strip_dangling_tool_call_tail,
     sanitize_replay_history,

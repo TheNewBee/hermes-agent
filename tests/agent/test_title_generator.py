@@ -1,5 +1,6 @@
 """Tests for agent.title_generator — auto-generated session titles."""
 
+import run_agent  # noqa: F401
 import pytest
 from unittest.mock import MagicMock, patch
 

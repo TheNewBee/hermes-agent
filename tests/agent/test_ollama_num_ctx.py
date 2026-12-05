@@ -5,6 +5,7 @@ Covers:
   run_agent.py — _ollama_num_ctx detection + extra_body injection
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch, MagicMock
 
 import pytest

@@ -5,6 +5,7 @@ Some routers answer an upstream connect timeout with a 200 ChatCompletion whose 
 assistant text is ``Connect timeout, please try again later.`` and zero completion tokens.
 The shared ``is_router_timeout_shim`` predicate must keep that text out of every surface.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

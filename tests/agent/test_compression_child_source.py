@@ -1,6 +1,7 @@
 """A compression child is the same conversation as its parent: it keeps the parent's persisted source
 (``--source tool``, ``oneshot``, an inherited ``kanban``) instead of degrading to ``agent.platform`` (#112550)."""
 
+import run_agent  # noqa: F401
 import types
 
 import pytest

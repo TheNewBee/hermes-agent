@@ -1,6 +1,7 @@
 """``post_compaction`` fires once per committed compaction, never for an attempt that changed nothing,
 and a raising plugin never changes what the compaction returns (#118382)."""
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import threading

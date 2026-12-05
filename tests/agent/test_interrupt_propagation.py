@@ -4,6 +4,7 @@ Reproduces the CLI scenario: user sends a message while delegate_task is
 running, main thread calls parent.interrupt(), child should stop.
 """
 
+import run_agent  # noqa: F401
 import threading
 import time
 import unittest

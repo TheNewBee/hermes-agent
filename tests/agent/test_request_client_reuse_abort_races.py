@@ -30,6 +30,7 @@ Invariants pinned here:
    request-client identity rather than masking the signal used to poison the
    slot.
 """
+import run_agent  # noqa: F401
 from contextlib import contextmanager
 import threading
 import time

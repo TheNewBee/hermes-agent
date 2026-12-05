@@ -11,6 +11,7 @@ and pushed compactions to 7-11 minutes on slow aux routes):
     still appended.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch, MagicMock
 
 import pytest

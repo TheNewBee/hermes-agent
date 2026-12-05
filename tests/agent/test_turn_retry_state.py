@@ -1,6 +1,7 @@
 """Copilot provider detection used by the turn-retry recovery gates."""
 
 from __future__ import annotations
+import run_agent  # noqa: F401
 
 
 def test_copilot_provider_check_accepts_alias_spellings():

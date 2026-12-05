@@ -7,6 +7,7 @@ the process. The bypass moves the already-wire-format bulk fields into
 bytes, so that is what these tests pin.
 """
 
+import run_agent  # noqa: F401
 import sys
 import types
 

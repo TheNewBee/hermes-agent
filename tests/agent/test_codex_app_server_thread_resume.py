@@ -7,6 +7,7 @@ durable, the next agent for that session issues ``thread/resume`` for it, and a 
 back fails closed: fresh thread, binding dropped, one status-rail notice.
 """
 
+import run_agent  # noqa: F401
 from pathlib import Path
 
 from agent.transports import codex_app_server_session as session_mod

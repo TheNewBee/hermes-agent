@@ -12,6 +12,7 @@ Covers:
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import io
 from contextlib import redirect_stdout
 from unittest.mock import MagicMock, patch

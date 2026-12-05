@@ -25,6 +25,7 @@ The three fixes covered here:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import os
 import shutil
 import sys

@@ -1,5 +1,6 @@
 """Behavioral coverage for checkpoint path resolution across terminal backends."""
 
+import run_agent  # noqa: F401
 import json
 import os
 import threading

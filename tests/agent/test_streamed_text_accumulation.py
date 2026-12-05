@@ -9,6 +9,7 @@ These tests cover the behaviour callers depend on, plus a check on the stored
 pieces that fails if the copying ever comes back.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 

@@ -3,6 +3,7 @@ rails that bypassed the warning boundary. Each cell: absent/false = legacy bytes
 diagnostic disappears; source logs, model-facing bookkeeping and requested results are untouched."""
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import types
 

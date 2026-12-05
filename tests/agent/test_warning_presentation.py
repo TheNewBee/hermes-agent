@@ -1,4 +1,5 @@
 """Notification policy changes presentation, not diagnostic state or task content."""
+import run_agent  # noqa: F401
 from agent.status_output import StatusOutputMixin
 import pytest
 

@@ -4,6 +4,7 @@ Regression test for #9071 — plugin engines were never initialized with
 context_length, causing the CLI status bar to show 'ctx --'.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_engine import ContextEngine

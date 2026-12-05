@@ -11,6 +11,7 @@ and checks it in ``_tool_result_content_for_active_model``.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 # ---------------------------------------------------------------------------

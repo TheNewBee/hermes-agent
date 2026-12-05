@@ -5,6 +5,7 @@ for a person; machine-paced sessions (subagent, cron, oneshot, webhook, ...) nev
 retention. ``auto`` resolves once per session in ``_init_prompt_cache_config``.
 """
 
+import run_agent  # noqa: F401
 from agent.prompt_caching import MACHINE_PACED_SOURCES, auto_cache_ttl_for_source
 
 

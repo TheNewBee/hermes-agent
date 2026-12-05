@@ -1,5 +1,6 @@
 """Regression tests for stale provider sockets in agent-owned client pools."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

@@ -12,6 +12,7 @@ ARE wire-replayed on every retained turn and stay charged unconditionally
 (#55572) — including native compaction checkpoints (#81747).
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.context_compressor import (

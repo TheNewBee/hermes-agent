@@ -6,6 +6,7 @@ RuntimeError. Without a WARNING naming each refused entry and its reason, the fa
 indistinguishable from actual config loss in gateway.log.
 """
 
+import run_agent  # noqa: F401
 import logging
 from types import SimpleNamespace
 

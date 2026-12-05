@@ -1,6 +1,7 @@
 """The per-call log line carries what a cost or cache investigation needs: the cache write count, the
 provider's response id, and the serving upstream when the route reports one. Existing parsers read a
 prefix of the line, so the fields are appended and optional."""
+import run_agent  # noqa: F401
 import logging
 from types import SimpleNamespace
 

@@ -9,6 +9,7 @@ boundary, and the active request must survive the handoff.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from typing import Any
 from unittest.mock import patch
 

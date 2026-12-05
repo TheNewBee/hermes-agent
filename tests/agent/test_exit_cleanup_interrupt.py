@@ -1,5 +1,6 @@
 """A second Ctrl+C during cron finalization must not skip resource cleanup."""
 
+import run_agent  # noqa: F401
 import json
 from types import SimpleNamespace
 from unittest.mock import patch

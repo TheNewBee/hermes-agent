@@ -6,6 +6,7 @@ The gateway hard-injects ``db=agent._get_session_db_for_recall()``; without ``pr
 ``profile="llm-wiki"`` returns the same rows as no profile at all.
 """
 
+import run_agent  # noqa: F401
 import json
 from pathlib import Path
 from types import SimpleNamespace

@@ -3,6 +3,7 @@ so that _resolve_auto_route() can route custom: providers in Step 1.
 
 Fixes https://github.com/NousResearch/hermes-agent/issues/34777
 """
+import run_agent  # noqa: F401
 
 
 class TestResolveAutoCustomEndToEnd:

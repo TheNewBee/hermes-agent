@@ -12,6 +12,7 @@ Covers the July 2026 compression tuning pass:
    floored at 75% (raise-only — a higher configured value always wins).
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import agent.context_compressor as cc

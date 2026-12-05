@@ -15,6 +15,7 @@ Invariants pinned here:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sys
 import types
 from types import SimpleNamespace

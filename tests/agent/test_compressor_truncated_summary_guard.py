@@ -17,6 +17,7 @@ Covers all three compressor summarization sites:
 its guard is covered by site 1.)
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

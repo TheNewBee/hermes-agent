@@ -1,6 +1,7 @@
 """OpenAI Ultrafast (``service_tier: "ultrafast"``): one tier word table, a per-model request gate,
 and pricing from the tier the response was SERVED at. Relationship tests, no catalog snapshots."""
 
+import run_agent  # noqa: F401
 from decimal import Decimal
 from types import SimpleNamespace
 

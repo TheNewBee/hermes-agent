@@ -1,5 +1,6 @@
 """Tests for OpenRouter response caching header injection."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

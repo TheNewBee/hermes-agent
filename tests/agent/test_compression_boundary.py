@@ -4,6 +4,7 @@ Verifies that _align_boundary_backward correctly handles tool result groups
 so that parallel tool calls are never split during compression.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import ContextCompressor

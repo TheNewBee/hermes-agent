@@ -12,6 +12,7 @@ unexpected error" and skip the clean-session recovery contract).
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 

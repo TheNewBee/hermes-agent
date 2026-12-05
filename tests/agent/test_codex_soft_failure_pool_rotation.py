@@ -7,6 +7,7 @@ sees them; ``retry_invalid_response`` has to classify ``response.error`` itself.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

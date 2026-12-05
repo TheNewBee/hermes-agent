@@ -1,6 +1,7 @@
 """TLS assertions reach real client transports, never the host certificate store."""
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from datetime import datetime, timedelta, timezone, UTC
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import ip_address

@@ -1,4 +1,5 @@
 """Structured reasoning keeps text and answer channels intact on every chat consumer."""
+import run_agent  # noqa: F401
 from evals.providers.reasoning_shapes import run_matrix
 
 

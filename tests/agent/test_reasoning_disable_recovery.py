@@ -5,6 +5,7 @@ drops the disable once; a SECOND rejection in the same turn means the configured
 controls themselves are refused, so the settle path takes the fallback chain instead of
 replaying the identical request until ``max_retries``.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

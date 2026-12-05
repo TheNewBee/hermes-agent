@@ -7,6 +7,7 @@ call saw a home it already served, never adopted it, and every profile's records
 landing in the launch profile's agent.log.
 """
 
+import run_agent  # noqa: F401
 import logging
 from pathlib import Path
 from types import SimpleNamespace

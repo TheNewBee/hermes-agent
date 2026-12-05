@@ -1,5 +1,6 @@
 """Regression tests for identity-based SessionDB flushing (#46053)."""
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

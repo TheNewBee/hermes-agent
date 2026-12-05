@@ -20,6 +20,7 @@ re-baseline, no user-message re-anchor).
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import time
 import types
 from pathlib import Path

@@ -9,6 +9,7 @@ covers the numbers once.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import base64
 
 import pytest

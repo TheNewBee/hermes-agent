@@ -8,6 +8,7 @@ the original transcript, so an older steer never outranks a newer real user
 request.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.context_compressor import (

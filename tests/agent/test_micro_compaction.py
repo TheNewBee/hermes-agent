@@ -18,6 +18,7 @@ The invariants that matter:
   times and then skipped, so a poison exchange can't stall every turn.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import pytest

@@ -17,6 +17,7 @@ payload rewriter.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import base64
 import sys
 from types import SimpleNamespace

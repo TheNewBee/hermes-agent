@@ -8,6 +8,7 @@ for must still be returned.  Previously any of those raised straight out of
 traceback and lost the whole turn.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import pytest

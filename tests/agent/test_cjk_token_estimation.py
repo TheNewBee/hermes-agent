@@ -1,3 +1,4 @@
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import ContextCompressor, _estimate_msg_budget_tokens

@@ -1,3 +1,4 @@
+import run_agent  # noqa: F401
 import threading
 import time
 

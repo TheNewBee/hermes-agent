@@ -11,6 +11,7 @@ Every Hermes serialization helper that dumps arbitrary SDK models must pass
 tests pin that contract for all four helpers.
 """
 
+import run_agent  # noqa: F401
 import warnings
 
 import pytest

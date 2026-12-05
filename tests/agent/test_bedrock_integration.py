@@ -9,6 +9,7 @@ Note: Tests that import ``hermes_cli.auth`` or ``hermes_cli.runtime_provider``
 require Python 3.10+ due to ``str | None`` type syntax in the import chain.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

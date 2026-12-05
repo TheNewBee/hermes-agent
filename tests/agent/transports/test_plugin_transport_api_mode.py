@@ -12,6 +12,7 @@ isolation, so they fail if any single gate regresses.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sys
 from types import SimpleNamespace
 

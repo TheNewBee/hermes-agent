@@ -22,6 +22,7 @@ These tests pin:
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import base64
 import json
 from unittest.mock import MagicMock, patch

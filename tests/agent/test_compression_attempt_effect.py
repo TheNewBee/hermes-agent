@@ -4,6 +4,7 @@ Covers the fields added to the content-free attempt record (trigger label, effec
 records for exits that never reach the local compressor (automatic gate, Codex route).
 """
 
+import run_agent  # noqa: F401
 import json
 import logging
 import time

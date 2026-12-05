@@ -1,5 +1,6 @@
 """Invariants: Anthropic stream failures fall back or stub in a shape the loop accepts."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

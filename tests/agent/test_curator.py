@@ -6,6 +6,7 @@ tests run fully offline and the curator module doesn't need real credentials.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import importlib
 import json
 import threading

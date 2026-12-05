@@ -10,6 +10,7 @@ making /stop take multiple retry cycles × read-timeout to actually stop
 The fix adds an `_interrupt_requested` check at the top of the retry loop
 so the agent exits immediately instead of retrying.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

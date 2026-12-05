@@ -16,6 +16,7 @@ on the native Gemini path, and ONLY there.
 
 
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 

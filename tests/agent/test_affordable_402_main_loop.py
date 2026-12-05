@@ -10,6 +10,7 @@ still end the turn as billing, without a retry loop.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import os
 from pathlib import Path
 

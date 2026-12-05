@@ -5,6 +5,7 @@ xAI's direct API catalog: https://docs.aws.amazon.com/bedrock/latest/userguide/m
 Only provider I/O is stubbed; cache/config readers and compressor are real.
 """
 
+import run_agent  # noqa: F401
 import json
 import os
 import subprocess

@@ -16,6 +16,7 @@ Two invariants pinned here:
    untouched instead of marking it exhausted.
 """
 
+import run_agent  # noqa: F401
 import json
 import logging
 

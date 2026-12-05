@@ -19,6 +19,7 @@ real ``finalize_turn`` call site (the path that previously passed
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from typing import Any, Dict, List
 
 from agent.context_engine import ContextEngine

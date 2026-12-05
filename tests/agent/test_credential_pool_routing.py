@@ -10,6 +10,7 @@ Covers:
    exhausted, not whatever pool.current() happens to point at
 """
 
+import run_agent  # noqa: F401
 import json
 import time
 from types import SimpleNamespace

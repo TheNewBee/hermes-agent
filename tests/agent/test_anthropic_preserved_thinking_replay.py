@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import logging
 from types import SimpleNamespace

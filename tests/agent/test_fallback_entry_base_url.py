@@ -12,6 +12,7 @@ that endpoint. No live request is made; all hosts here are loopback/``.invalid``
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

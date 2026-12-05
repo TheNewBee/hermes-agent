@@ -16,6 +16,7 @@ Intentional wire changes: regenerate and review the JSON diff in the same PR::
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import os
 import re

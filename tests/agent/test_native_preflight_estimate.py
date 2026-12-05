@@ -1,5 +1,6 @@
 """Native Responses preflight must count the checkpoint-pruned wire (#96155)."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 from agent.codex_responses_adapter import estimate_native_responses_preflight_tokens

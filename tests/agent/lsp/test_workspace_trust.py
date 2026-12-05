@@ -9,6 +9,7 @@ which servers Hermes would start, the configuration it hands them, and the shell
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import os
 from types import SimpleNamespace

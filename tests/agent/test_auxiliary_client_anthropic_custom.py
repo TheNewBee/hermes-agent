@@ -9,6 +9,7 @@ OpenAI-wire client that speaks the wrong protocol.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 import pytest

@@ -7,6 +7,7 @@ and starts it with ``vue.hybridMode`` off plus an explicit JS TypeScript SDK.
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import os
 

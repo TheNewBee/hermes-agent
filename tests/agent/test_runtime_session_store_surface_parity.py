@@ -2,6 +2,7 @@
 the agent core calls must exist on the store, accept the same keywords, and answer like the
 owner's SessionDB (Adolanium reg-1 was one missing keyword; the sweep found two missing reads:
 the failed-turn boundary's tail role and in-place compaction's held-row liveness)."""
+import run_agent  # noqa: F401
 import ast
 import inspect
 from pathlib import Path

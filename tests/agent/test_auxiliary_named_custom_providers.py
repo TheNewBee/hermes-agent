@@ -1,5 +1,6 @@
 """Tests for named custom provider and 'main' alias resolution in auxiliary_client."""
 
+import run_agent  # noqa: F401
 import json
 from unittest.mock import patch, MagicMock
 

@@ -9,6 +9,7 @@ gaps, #42228 null cwd). When the flag is False (default), rotation behaves
 exactly as before.
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

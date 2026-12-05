@@ -3,6 +3,7 @@
 Proxy users (`OPENAI_BASE_URL` / `providers.openai` pointing at a corporate gateway) saw compression
 hop to api.openai.com, 401 with the proxy-issued key, and then have that key quarantined.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

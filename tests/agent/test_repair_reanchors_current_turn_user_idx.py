@@ -3,6 +3,7 @@
 index recorded at turn start then points past this turn's user row; hosts that settle the
 transcript by that index (WebUI) write the current turn to the FRONT of the context. The
 iteration prep must hand back a re-anchored index and mirror it into the persist override."""
+import run_agent  # noqa: F401
 
 
 def _agent(tmp_path, monkeypatch):

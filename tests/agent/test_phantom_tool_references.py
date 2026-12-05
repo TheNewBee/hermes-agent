@@ -13,6 +13,7 @@ Covers:
     them from persisted disabled lists.
 """
 
+import run_agent  # noqa: F401
 from pathlib import Path
 
 

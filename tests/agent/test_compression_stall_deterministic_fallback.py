@@ -12,6 +12,7 @@ logged as a recovery (#112387 review caveat).
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import os
 import threading
 import time

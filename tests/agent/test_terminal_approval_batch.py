@@ -1,5 +1,6 @@
 """Desktop batches publish consent together, never shell effects together."""
 
+import run_agent  # noqa: F401
 import json
 import queue
 import threading

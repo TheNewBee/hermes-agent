@@ -18,6 +18,7 @@ Test patterns for the marker emit checks adapted from PR #32375
 (@LeonSGP43) with credit.
 """
 
+import run_agent  # noqa: F401
 import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch

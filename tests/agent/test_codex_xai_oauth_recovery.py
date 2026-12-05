@@ -30,6 +30,7 @@ Three distinct failure modes the user community hit during rollout:
    ``include`` array.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

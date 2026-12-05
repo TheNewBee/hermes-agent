@@ -1,5 +1,6 @@
 """Regression tests for iterative context-summary continuity."""
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 from agent.context_compressor import (

@@ -1,5 +1,6 @@
 """Regression tests for iteration-limit exit normalization (#61631)."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import ANY, MagicMock
 

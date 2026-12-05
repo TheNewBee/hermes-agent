@@ -3,6 +3,7 @@
 Header parsing (the server's gauge list is REQUIRED; spend-source / paused-reason optional), the
 derived gauge (the binding all-scope allowance, exhausted flags by scope), the notice policy
 (bands by percent + reset, the PAYG one-shot, the three hard stops, restored), the cold-start seed
+import run_agent  # noqa: F401
 from ``account.usage_window``, each notice state by name, ``/usage`` rendering, the classifier verdicts and
 the 402/403 header capture. Legacy (credit-grant) behaviour is pinned unchanged alongside.
 """

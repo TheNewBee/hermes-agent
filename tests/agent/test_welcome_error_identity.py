@@ -1,5 +1,6 @@
 """The anonymous UI is a property of the request credential, not a free model or host (#111970)."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

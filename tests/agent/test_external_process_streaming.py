@@ -1,4 +1,5 @@
 """Streaming is a provider capability, not an authentication mechanism."""
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 

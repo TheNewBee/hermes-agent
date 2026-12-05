@@ -1,6 +1,7 @@
 """Tests for agent.portal_tags — Nous Portal request tag contract."""
 
 from __future__ import annotations
+import run_agent  # noqa: F401
 
 
 

@@ -1,6 +1,7 @@
 """#121548: model-visible elision mints the non-imitable compression marker.
 
 The bare bracketed truncation idiom those renderers used to compose was imitated
+import run_agent  # noqa: F401
 from replayed context into new durable writes (see #83435/#83714). All elision now
 routes through ``agent.compression_marker.elide`` / ``elide_middle``; this file pins
 guard parity and that the real renderers emit a guard-visible marker, never the idiom.

@@ -13,6 +13,7 @@ runs when the main provider has no working client.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 # ── Text aux tasks — _resolve_auto_route ──────────────────────────────────────────

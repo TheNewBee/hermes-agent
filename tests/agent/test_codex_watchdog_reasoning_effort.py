@@ -8,6 +8,7 @@ IMPLICIT defaults to one shared silence floor; explicit operator values still wi
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from pathlib import Path
 
 import pytest

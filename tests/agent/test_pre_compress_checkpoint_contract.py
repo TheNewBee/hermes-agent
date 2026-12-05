@@ -9,6 +9,7 @@ The contract has three parts:
   before handing them to v2+ providers.
 """
 
+import run_agent  # noqa: F401
 import logging
 from types import SimpleNamespace
 

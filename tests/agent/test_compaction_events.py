@@ -5,6 +5,7 @@ the ``compaction`` vs ``compaction.attempt`` name rule, and that publishing can 
 compaction returns.
 """
 
+import run_agent  # noqa: F401
 import json
 import logging
 import os

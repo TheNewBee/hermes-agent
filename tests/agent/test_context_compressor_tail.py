@@ -1,4 +1,5 @@
 """Lean stale-tail demotion: a demoted ``skill_view`` body keeps its reload marker (#32106)."""
+import run_agent  # noqa: F401
 import json
 
 import pytest

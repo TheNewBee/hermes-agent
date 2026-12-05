@@ -7,6 +7,7 @@ is stale for every other model.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import pytest
 from openai import OpenAI
 

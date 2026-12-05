@@ -7,6 +7,7 @@ for the session that took the rotation, or a long-lived gateway agent bills the 
 its whole life. Credential-only: it must not touch the model/base_url/compressor restore path.
 """
 
+import run_agent  # noqa: F401
 import time
 
 import agent.credential_pool as cp

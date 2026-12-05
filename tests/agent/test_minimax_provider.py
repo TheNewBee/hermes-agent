@@ -1,5 +1,6 @@
 """Tests for MiniMax provider hardening — context lengths, thinking, catalog, beta headers, transport."""
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 

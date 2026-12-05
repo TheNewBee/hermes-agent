@@ -7,6 +7,7 @@ config-false behaviour is verified against the shipped code path rather than
 against a re-implementation.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.turn_summary import (

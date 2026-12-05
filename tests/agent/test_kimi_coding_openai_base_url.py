@@ -1,3 +1,4 @@
+import run_agent  # noqa: F401
 import pytest
 from unittest.mock import MagicMock
 from agent.agent_runtime_helpers import create_openai_client

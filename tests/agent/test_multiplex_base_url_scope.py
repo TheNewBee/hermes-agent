@@ -6,6 +6,7 @@ provider endpoints must follow the same rule, or a secondary's key is sent to an
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent import secret_scope

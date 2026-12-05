@@ -6,6 +6,7 @@ gpt-5.1/gpt-5.2 fail server-side (HTTP 500 / stream stall) with no
 structured rejection — hence the hard model-family gate these tests pin.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

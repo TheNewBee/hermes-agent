@@ -10,6 +10,7 @@ so callers can tell *why* compression was skipped while still over threshold.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import time
 from unittest.mock import patch
 

@@ -8,6 +8,7 @@ the placeholder). The prep filter neutralises (never drops) hidden rows carrying
 pre-change spelling on a copy: removal could form ``tool -> user`` (#48879) or a
 ``user -> user`` pair that repair merges.
 """
+import run_agent  # noqa: F401
 
 LEGACY = "[response interrupted]"
 NEW_PLACEHOLDER = "[interrupt: no assistant output for this turn]"

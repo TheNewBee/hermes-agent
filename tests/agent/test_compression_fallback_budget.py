@@ -16,6 +16,7 @@ Two failure amplifiers when the auxiliary compression route times out:
    cooldown 60s → 300s → 900s; any successful summary resets the streak.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

@@ -16,6 +16,7 @@ an empty-content assistant turn. The synthetic row is hidden from the user
 """
 
 
+import run_agent  # noqa: F401
 from agent.agent_runtime_helpers_placeholders import _INTERRUPTED_PLACEHOLDER
 from agent.turn_finalizer import finalize_turn
 

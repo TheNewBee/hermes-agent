@@ -13,6 +13,7 @@ feed a transcript of 1,000 operational notifications around a single human turn
 and assert the operational rows are invisible to the anchor/focus logic.
 """
 
+import run_agent  # noqa: F401
 from agent.context_compressor import ContextCompressor
 
 def _compressor() -> ContextCompressor:

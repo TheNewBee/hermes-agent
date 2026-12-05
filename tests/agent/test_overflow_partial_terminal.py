@@ -8,6 +8,7 @@ is instead marked terminal (content empty) and the loop ends the turn via the
 recovery contract.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

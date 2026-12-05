@@ -11,6 +11,7 @@ dag_nodes: 0). With boundary_reason="compression" plugins can distinguish
 this from a real user-initiated /new.
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

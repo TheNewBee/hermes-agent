@@ -7,6 +7,7 @@ context.  This is the property the old process-global
 ``contextlib.redirect_stdout(devnull)`` violated (issue #55769 / #55925).
 """
 
+import run_agent  # noqa: F401
 import contextlib
 import io
 import sys

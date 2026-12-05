@@ -1,5 +1,6 @@
 """Regression tests for memory provider selection during AIAgent init."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

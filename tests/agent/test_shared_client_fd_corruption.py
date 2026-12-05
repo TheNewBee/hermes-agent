@@ -23,6 +23,7 @@ Fix (mirrors the #67142 Anthropic ownership discipline):
    FD release is deferred to GC so it cannot happen under a borrowing
    thread's live SSL BIO.
 """
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch

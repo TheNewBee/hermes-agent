@@ -1,5 +1,6 @@
 """Auxiliary Responses normalization must not certify a partial checkpoint."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

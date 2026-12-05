@@ -11,6 +11,7 @@ delivered text is the fragment rows. Both terminal builders are driven through
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

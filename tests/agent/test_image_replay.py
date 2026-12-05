@@ -1,5 +1,6 @@
 """Turns rebuilt from the session DB re-attach the newest retained user images (agent/image_replay.py)."""
 
+import run_agent  # noqa: F401
 import json
 from pathlib import Path
 

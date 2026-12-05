@@ -7,6 +7,7 @@ Before the fix the module-level import made every cron job die with
 ImportError before any agent logic ran.
 """
 
+import run_agent  # noqa: F401
 import builtins
 import logging
 

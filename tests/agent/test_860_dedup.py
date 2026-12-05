@@ -7,6 +7,7 @@ Verifies that:
 4. The gateway doesn't double-write messages the agent already persisted
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

@@ -1,5 +1,6 @@
 """External-process profiles receive their resolved ACP launch details at client construction."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 

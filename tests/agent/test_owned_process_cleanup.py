@@ -1,4 +1,5 @@
 """Agent teardown owns processes, not their shared terminal environment."""
+import run_agent  # noqa: F401
 import json
 import shlex
 import sys

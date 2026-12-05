@@ -19,6 +19,7 @@ Raw SSE comments are outside this layer.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sys
 import time
 import types

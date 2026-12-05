@@ -1,5 +1,6 @@
 """Tests for agent/nous_rate_guard.py — cross-session Nous Portal rate limit guard."""
 
+import run_agent  # noqa: F401
 import json
 import os
 import time

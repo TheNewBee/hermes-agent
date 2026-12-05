@@ -1,5 +1,6 @@
 """Bounded post-exhaustion auto-recovery ladder (#85426, #107307): fallback first, transient
 outages only, visible on every surface, interrupt cancels."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

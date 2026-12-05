@@ -6,6 +6,7 @@ the agent while attempt 1 was stalled, attempt 2 sent the OLD model slug to the 
 base_url (404, then a rate-limit hold). The streamer now hands the transient error back to the
 turn loop, which rebuilds the request for the current route on its own next attempt.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

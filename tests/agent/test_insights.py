@@ -1,5 +1,6 @@
 """Tests for agent/insights.py — InsightsEngine analytics and reporting."""
 
+import run_agent  # noqa: F401
 import time
 import pytest
 

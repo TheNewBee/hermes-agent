@@ -5,6 +5,7 @@ one heading. A leftover ``## Active Task`` section is not disclaimed by SUMMARY_
 so grounding must replace it (and any duplicate task section) rather than prepend a second one.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import ContextCompressor, HISTORICAL_TASK_HEADING

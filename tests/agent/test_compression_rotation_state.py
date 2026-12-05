@@ -17,6 +17,7 @@ These tests drive the real ``compress_context`` path against a real SessionDB.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import os
 import time

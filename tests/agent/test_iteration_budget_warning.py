@@ -1,4 +1,5 @@
 """Iteration checkpoints preserve the transcript and the hard budget."""
+import run_agent  # noqa: F401
 from copy import deepcopy
 
 import pytest

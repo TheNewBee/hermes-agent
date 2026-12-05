@@ -29,6 +29,7 @@ local endpoint, with only the credential sources stubbed (the Nous portal accoun
 probe and the runtime-credential fetch are external boundaries).
 """
 
+import run_agent  # noqa: F401
 import asyncio
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json

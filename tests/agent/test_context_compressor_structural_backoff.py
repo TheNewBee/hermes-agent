@@ -7,6 +7,7 @@ transiently instead of arming the permanent anti-thrash breaker, so a short
 session can still auto-compact after it grows real compressible material.
 """
 
+import run_agent  # noqa: F401
 import time
 from unittest.mock import MagicMock, patch
 

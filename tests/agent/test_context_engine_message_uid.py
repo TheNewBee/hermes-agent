@@ -9,6 +9,7 @@ provider. A consecutive-user merge keeps the first constituent's uid and records
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import logging
 import os
 from contextlib import closing

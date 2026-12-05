@@ -19,6 +19,7 @@ that turn's sidecar with this turn's bytes.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import types
 from unittest.mock import MagicMock, patch
 

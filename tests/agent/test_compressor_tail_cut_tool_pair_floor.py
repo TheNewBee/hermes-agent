@@ -21,6 +21,7 @@ group and the call/result pair is summarised together.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import itertools
 
 import pytest

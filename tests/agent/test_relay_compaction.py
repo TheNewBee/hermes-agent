@@ -7,6 +7,7 @@ hygiene runs outside any turn). Relay resets LLM-history freshness only for the 
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import threading
 import time
 from typing import Any

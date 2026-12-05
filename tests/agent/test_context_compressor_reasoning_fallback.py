@@ -7,6 +7,7 @@ so a CoT dump cannot grow the transcript, and still fail closed when
 both fields are empty (#11978).
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

@@ -16,6 +16,7 @@ Covers the gaps flagged in the review of PR #63020:
    rather than a previous model's override.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import ContextCompressor

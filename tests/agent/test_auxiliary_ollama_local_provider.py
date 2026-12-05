@@ -11,6 +11,7 @@ a bare ``host:port`` base_url gains the tail — but only for the alias group; a
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import pytest

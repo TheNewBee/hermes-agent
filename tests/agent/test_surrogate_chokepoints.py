@@ -18,6 +18,7 @@ The fix is owned at chokepoints, not leaf sites:
 """
 
 
+import run_agent  # noqa: F401
 import json
 
 import pytest

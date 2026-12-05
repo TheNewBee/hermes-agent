@@ -8,6 +8,7 @@ confirm the prologue produces the right ``TurnContext`` and applies the
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import threading
 import types
 from unittest.mock import MagicMock, patch

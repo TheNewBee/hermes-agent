@@ -1,4 +1,5 @@
 """Compound extensions (``.blade.php``) route to their own server; the last segment alone keeps its server."""
+import run_agent  # noqa: F401
 from agent.lsp.servers import ServerContext, find_server_for_file, language_id_for
 
 

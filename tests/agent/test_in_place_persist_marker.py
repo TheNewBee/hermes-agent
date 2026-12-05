@@ -16,6 +16,7 @@ stamps after its ``archive_and_compact`` call; both now share
 ``stamp_db_persisted_markers``.
 """
 
+import run_agent  # noqa: F401
 import os
 from contextlib import closing
 import tempfile

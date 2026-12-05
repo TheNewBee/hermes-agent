@@ -1,5 +1,6 @@
 """Regression coverage for incomplete native Anthropic Messages streams (#121320)."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

@@ -1,5 +1,6 @@
 """Local batches use the live agent pipeline, not registry fan-out."""
 
+import run_agent  # noqa: F401
 import copy
 import json
 import sys

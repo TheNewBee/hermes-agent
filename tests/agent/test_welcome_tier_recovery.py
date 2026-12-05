@@ -8,6 +8,7 @@ feeds them, so a wiring slip between the two contexts fails here."""
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

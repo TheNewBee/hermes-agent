@@ -5,6 +5,7 @@
 that just failed — so the retry re-fails and later attempts abort without a second fallback.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

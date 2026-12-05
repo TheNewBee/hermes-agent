@@ -1,5 +1,6 @@
 """Tests for agent.error_classifier — structured API error classification."""
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

@@ -1,4 +1,5 @@
 """A 400 for the model's own malformed tool-call JSON must not walk the fallback chain (#12770)."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

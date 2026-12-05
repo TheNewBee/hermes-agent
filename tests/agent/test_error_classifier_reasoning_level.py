@@ -5,6 +5,7 @@ main-loop rung reacts to what was actually sent: a disable steps up to the floor
 the route does not offer (the custom profile's unset default ``medium`` against "off, low, high, or
 max") is dropped for the session so the route default applies.
 """
+import run_agent  # noqa: F401
 import pytest
 
 from agent.error_classifier import FailoverReason, classify_api_error

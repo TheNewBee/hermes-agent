@@ -1,4 +1,5 @@
 """A server-owned deadline must survive the outer executor without widening a sibling batch."""
+import run_agent  # noqa: F401
 import json
 import threading
 from types import SimpleNamespace

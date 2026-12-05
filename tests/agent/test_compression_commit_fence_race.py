@@ -10,6 +10,7 @@ the newest *live* attempt: a registration stack where each attempt removes only
 its own entry.
 """
 
+import run_agent  # noqa: F401
 import os
 import threading
 from pathlib import Path

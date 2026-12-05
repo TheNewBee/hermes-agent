@@ -1,4 +1,5 @@
 """Estimated occupancy must not masquerade as provider usage (or vice versa)."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

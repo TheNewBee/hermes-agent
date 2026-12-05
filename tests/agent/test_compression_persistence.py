@@ -16,6 +16,7 @@ Bug scenario (pre-fix):
   8. Fallback wrote only user/assistant pair — summary lost
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

@@ -27,6 +27,7 @@ in the protected head or preserved tail, the summary MUST carry
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 import pytest

@@ -17,6 +17,7 @@ The fix re-appends the in-flight user task after the handoff so the prefix's
 still be left with nothing to act on.
 """
 
+import run_agent  # noqa: F401
 from typing import Any, Dict, List
 from unittest.mock import MagicMock, patch
 

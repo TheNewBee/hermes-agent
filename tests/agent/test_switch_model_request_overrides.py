@@ -12,6 +12,7 @@ condition agent_init._merge_custom_provider_extra_body uses at build time), so a
 extra_body configured for another model.
 """
 
+import run_agent  # noqa: F401
 import agent.agent_runtime_helpers as arh
 
 

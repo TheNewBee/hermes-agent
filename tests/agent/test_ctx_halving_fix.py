@@ -23,6 +23,7 @@ These are different and the old code conflated them; the fix keeps them
 separate.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock
 
 # ---------------------------------------------------------------------------

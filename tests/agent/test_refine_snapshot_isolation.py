@@ -10,6 +10,7 @@ fork's in-place transcript sanitization would rewrite the parent's messages
 chokepoint and capture what reaches the spawn.
 """
 
+import run_agent  # noqa: F401
 import threading
 from unittest.mock import MagicMock
 

@@ -4,6 +4,7 @@ When AIAgent is constructed with provider=None and a recognized endpoint URL,
 the provider auto-detection works but the credential pool is discarded because
 pool validation runs before URL-based provider inference.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch, MagicMock
 

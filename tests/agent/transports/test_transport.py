@@ -1,5 +1,6 @@
 """Tests for the transport ABC, registry, and AnthropicTransport."""
 
+import run_agent  # noqa: F401
 import pytest
 from types import SimpleNamespace
 

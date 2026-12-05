@@ -1,5 +1,6 @@
 """Focused real-path coverage for the GPT-6 Astra baseline contract."""
 
+import run_agent  # noqa: F401
 import base64
 import json
 from types import SimpleNamespace

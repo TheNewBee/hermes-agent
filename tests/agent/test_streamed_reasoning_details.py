@@ -6,6 +6,7 @@ dropped them. Consecutive text/summary fragments merge into one logical entry,
 encrypted entries stay discrete.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 

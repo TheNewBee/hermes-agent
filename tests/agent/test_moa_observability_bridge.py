@@ -9,6 +9,7 @@ bridge that carries it out: the renderer, the non-consuming accessor, and the
 conversation-loop helper that reads it.
 """
 
+import run_agent  # noqa: F401
 from agent.moa_loop import _RefAccounting
 from agent.moa_trace import _slot_trace, slot_metrics
 from agent.usage_pricing import CanonicalUsage

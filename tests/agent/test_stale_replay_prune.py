@@ -6,6 +6,7 @@ wire builder discards them anyway
 (#102374; the durable twin lives in tests/hermes_state/test_append_messages_batch.py).
 """
 
+import run_agent  # noqa: F401
 from agent.context_compressor import (
     _STALE_REPLAY_PRUNE_KEYS,
     _prune_stale_reasoning_replay,

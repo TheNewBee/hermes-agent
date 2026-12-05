@@ -9,6 +9,7 @@ CLI compression path, so compress() now calls
 
 trim_memory itself is glibc/Linux-gated (a fast no-op on macOS), so these
 tests monkeypatch the seam rather than asserting on RSS. Salvaged in spirit
+import run_agent  # noqa: F401
 from #70782 (which reached for a bare gc.collect(); trim_memory is the
 house mechanism and already wraps a collect).
 """

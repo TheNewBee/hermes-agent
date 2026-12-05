@@ -5,6 +5,7 @@ plus synthetic ones for item types we couldn't auth-test live."""
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 
 import pytest

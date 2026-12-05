@@ -11,6 +11,7 @@ failure as ``session_row_missing``, recreate the row, and replay the FULL
 in-memory transcript — not just the current tail.
 """
 
+import run_agent  # noqa: F401
 import os
 import tempfile
 from pathlib import Path

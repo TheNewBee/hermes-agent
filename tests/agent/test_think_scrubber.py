@@ -9,6 +9,7 @@ break the older per-delta regex strip.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.think_scrubber import StreamingThinkScrubber

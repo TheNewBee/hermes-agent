@@ -9,6 +9,7 @@ fields are therefore routed through ``extra_body``, which the SDK merges
 into the JSON body *after* the transform.
 """
 
+import run_agent  # noqa: F401
 import sys
 import types
 from types import SimpleNamespace

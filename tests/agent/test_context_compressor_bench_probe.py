@@ -1,5 +1,6 @@
 """The summary-model bench (fallback streak >= 2) and its persisted probe window."""
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 from agent.context_compressor import ContextCompressor

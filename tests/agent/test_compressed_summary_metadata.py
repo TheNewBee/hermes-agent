@@ -12,6 +12,7 @@ Two invariants:
    opencode-go) reject unknown message keys with "Extra inputs are not
    permitted", poisoning the session.
 """
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 

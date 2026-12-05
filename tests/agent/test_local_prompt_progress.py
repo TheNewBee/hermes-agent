@@ -6,6 +6,7 @@ life, local requests never fall back to a non-streamed (uncancellable) request, 
 doesn't count as a stall, and a recovered local server gets the next message.
 """
 
+import run_agent  # noqa: F401
 import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch

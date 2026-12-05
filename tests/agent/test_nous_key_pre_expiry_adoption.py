@@ -4,6 +4,7 @@ In a 1,393-subagent run the hourly expiry produced 620 authentication_error 401s
 the credential pool benched the sole credential for every worker at once; the CLI process never
 started the proactive keepalive, and nothing adopted a fresh key before a request was sent.
 """
+import run_agent  # noqa: F401
 import base64
 import json
 import time

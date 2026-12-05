@@ -1,5 +1,6 @@
 """Tests that invalid context_length values in config produce visible warnings."""
 
+import run_agent  # noqa: F401
 from unittest.mock import patch
 
 def _build_agent(model_cfg, custom_providers=None, model=None):

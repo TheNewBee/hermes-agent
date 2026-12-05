@@ -1,5 +1,6 @@
 """A retained worker outbox follows verified owner adoption (epoch replacement, physical-target
 rotation) without a second receipt, and is still refused for anything but the verified successor."""
+import run_agent  # noqa: F401
 import pytest
 
 from agent.runtime_session_store import RuntimeSessionStore, WorkerPersistenceError

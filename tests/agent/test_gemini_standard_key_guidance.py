@@ -16,6 +16,7 @@ Port of Kilo-Org/kilocode#12162, adapted to Hermes' GeminiAPIError surface.
 """
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 from unittest.mock import MagicMock
 

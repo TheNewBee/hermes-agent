@@ -15,6 +15,7 @@ maintenance, manual /compress; in-place and rotation) routes through, so the
 guard lives there, next to ``_ensure_compressed_has_user_turn``.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.context_compressor import SUMMARY_PREFIX

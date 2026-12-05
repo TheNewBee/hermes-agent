@@ -18,6 +18,7 @@ since. These tests cover:
     heuristic) produces the number.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

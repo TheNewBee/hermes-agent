@@ -1,4 +1,5 @@
 """The accepted input owns its row; transport echoes do not own new rows."""
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 

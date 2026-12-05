@@ -12,6 +12,7 @@ Fix: compress() guards against this by clearing _previous_summary when no
 handoff summary is found in the current messages.
 """
 
+import run_agent  # noqa: F401
 import sys
 import types
 from pathlib import Path

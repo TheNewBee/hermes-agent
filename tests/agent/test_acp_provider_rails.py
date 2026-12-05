@@ -10,6 +10,7 @@ iterate a ``SimpleNamespace``.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import os
 import sys
 from types import SimpleNamespace

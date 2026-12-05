@@ -4,6 +4,7 @@ Verifies that _generate_summary and compress accept and use the focus_topic
 parameter correctly.  Inspired by Claude Code's /compact <focus>.
 """
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock, patch
 
 from agent.context_compressor import ContextCompressor

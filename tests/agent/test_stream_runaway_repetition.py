@@ -12,6 +12,7 @@ The loops are the ones reported: a Telegram gateway cycle (#125650), the fullwid
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import hashlib
 import json
 import threading

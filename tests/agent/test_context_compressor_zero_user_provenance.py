@@ -1,5 +1,6 @@
 """Regression coverage for zero-user compaction integrity (#64539)."""
 
+import run_agent  # noqa: F401
 import os
 from types import SimpleNamespace
 from unittest.mock import patch

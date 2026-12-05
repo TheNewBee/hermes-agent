@@ -1,4 +1,5 @@
 """handle_content_policy_refusal: an Anthropic refusal with an empty body still tells the user why."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

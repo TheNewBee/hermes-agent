@@ -4,6 +4,7 @@ On a multiplexed gateway every served profile's turns run in one process, so any
 module keeps at module or class level is shared by all of them. These tests drive the real
 sequential and concurrent dispatch helpers with real ``MemoryManager`` instances.
 """
+import run_agent  # noqa: F401
 import json
 import threading
 from types import SimpleNamespace

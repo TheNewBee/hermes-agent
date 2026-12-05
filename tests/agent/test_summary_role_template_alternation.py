@@ -3,6 +3,7 @@ TEMPLATE-VISIBLE neighbours, not literal list neighbours.
 
 Mistral-family chat templates (Devstral, Mistral Small 3.x, Magistral)
 enforce user/assistant alternation at render time but exempt the tool flow
+import run_agent  # noqa: F401
 from the check: ``tool`` results and assistant messages carrying
 ``tool_calls`` are skipped. The summary-role selection previously keyed off
 the LITERAL last head message (``compressed[-1]``), producing this captured

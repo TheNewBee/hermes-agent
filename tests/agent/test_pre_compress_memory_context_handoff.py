@@ -1,5 +1,6 @@
 """Behavior contracts for the pre-compression memory-context handoff."""
 
+import run_agent  # noqa: F401
 from unittest.mock import MagicMock
 
 import pytest

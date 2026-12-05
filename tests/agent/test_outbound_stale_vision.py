@@ -8,6 +8,7 @@ unconditional per-call chokepoint.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 
 from agent.agent_runtime_helpers import sanitize_api_messages

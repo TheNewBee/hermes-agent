@@ -39,6 +39,7 @@ through to the normal error path — no separate one-shot flag required.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch

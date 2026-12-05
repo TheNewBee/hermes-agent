@@ -13,6 +13,7 @@ both empty-stream guards and executed the tool with empty input, no retry.
 The fix raises EmptyStreamError for a tool_use-bearing message with no
 stop_reason, riding the same bounded stream-retry the eventless case uses.
 """
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 

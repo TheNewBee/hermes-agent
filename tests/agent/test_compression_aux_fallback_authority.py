@@ -5,6 +5,7 @@ route. Otherwise unset main fields inherit the failed auxiliary endpoint or wire
 the main credential to the wrong host.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 from unittest.mock import patch
 

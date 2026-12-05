@@ -1,4 +1,5 @@
 """Checkpoint eligibility follows explicit opt-in or dispatcher ownership."""
+import run_agent  # noqa: F401
 from contextlib import nullcontext
 from copy import deepcopy
 

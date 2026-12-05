@@ -16,6 +16,7 @@ and concurrent tool submission), logs one warning, and abandons the turn —
 no print, no traceback, no retry.
 """
 
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 def _text_response(text: str):

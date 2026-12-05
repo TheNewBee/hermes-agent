@@ -20,6 +20,7 @@ These tests pin the contract:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import threading
 from types import SimpleNamespace
 from unittest.mock import patch
