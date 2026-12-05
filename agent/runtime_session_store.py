@@ -364,11 +364,16 @@ class RuntimeSessionStore(RuntimeSessionCompressionMixin, RuntimeSessionLifecycl
         if len(pending) != 1:
             return False
         # Evidence for the refused call: the 2026-12-04 owner logs carried no target identifiers.
-        logger.warning('worker read refused by owner: operation=%s target=%s session=%s',
-                       pending[0]['operation'], (pending[0].get('payload') or {}).get('target'),
+        payload = pending[0].get('payload') or {}
+        logger.warning('worker read refused by owner: operation=%s target=%s session_key=%s session=%s',
+                       pending[0]['operation'], payload.get('target'), payload.get('session_key'),
                        self.scope.get('session_id'))
         candidate = dict(self.journal, pending=[], next_sequence=pending[0]['sequence'])
-        self._save(candidate)
+        try:
+            self._save(candidate)
+        except Exception as exc:
+            self.failure = str(exc)
+            raise
         self.journal = candidate
         return True
 
