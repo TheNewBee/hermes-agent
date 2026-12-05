@@ -21,6 +21,9 @@ from hermes_dir_acl import make_user_dir
 logger = logging.getLogger(__name__)
 
 _worker_process = False
+# Read-only worker operations whose owner refusal is rolled back with nothing stored.
+_WITHDRAWABLE_READS = frozenset({'compression.context', 'compression.lineage', 'compression.history',
+                                 'compression.boundary', 'compression.watermark'})
 
 
 def is_worker_process():
@@ -328,9 +331,11 @@ class RuntimeSessionStore(RuntimeSessionCompressionMixin, RuntimeSessionLifecycl
                 self.failure = str(exc)
                 raise
             self.journal = candidate
-            return self.retry_pending()[0]
+            return self.retry_pending(withdraw_refused=operation in _WITHDRAWABLE_READS)[0]
 
-    def retry_pending(self):
+    def retry_pending(self, withdraw_refused=False):
+        # withdraw_refused is set only by the first send of a read-only call from _apply. Startup
+        # replay never sets it: a refused replay may already be stored, so withdrawing it is unsafe.
         with self.lock:
             results = []
             try:
@@ -344,10 +349,33 @@ class RuntimeSessionStore(RuntimeSessionCompressionMixin, RuntimeSessionLifecycl
                     self.journal = candidate
                     results.append(result)
             except Exception as exc:
+                # A first-send read refused by the owner is rolled back with nothing stored, so the
+                # sole pending entry is withdrawn and its sequence reused instead of latching the
+                # execution (2026-12-04 wedge). Execution-wide refusals on other operations still latch.
+                if withdraw_refused and str(exc) == 'permission_denied' and self._withdraw_refused_head():
+                    raise
                 self.failure = str(exc)
                 raise
             self.failure = None
             return results
+
+    def _withdraw_refused_head(self):
+        pending = self.journal['pending']
+        if len(pending) != 1:
+            return False
+        # Evidence for the refused call: the 2026-12-04 owner logs carried no target identifiers.
+        payload = pending[0].get('payload') or {}
+        logger.warning('worker read refused by owner: operation=%s target=%s session_key=%s session=%s',
+                       pending[0]['operation'], payload.get('target'), payload.get('session_key'),
+                       self.scope.get('session_id'))
+        candidate = dict(self.journal, pending=[], next_sequence=pending[0]['sequence'])
+        try:
+            self._save(candidate)
+        except Exception as exc:
+            self.failure = str(exc)
+            raise
+        self.journal = candidate
+        return True
 
     def adopt(self, epoch):
         """Install only a separately verified worker.adopt result; never self-adopt."""

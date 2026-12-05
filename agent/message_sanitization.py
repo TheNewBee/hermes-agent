@@ -968,7 +968,14 @@ def rejected_reasoning_carriers(agent: Any) -> frozenset:
     if session_id and getattr(agent, "_reasoning_rejections_loaded_for", None) != session_id:
         agent._reasoning_rejections_loaded_for = session_id
         getter = getattr(getattr(agent, "_session_db", None), "get_session_model_config_value", None)
-        stored = getter(session_id, _REJECTION_MODEL_CONFIG_KEY, []) if callable(getter) else []
+        try:
+            stored = getter(session_id, _REJECTION_MODEL_CONFIG_KEY, []) if callable(getter) else []
+        except Exception as exc:
+            # An owner-refused read of this optional replay hint degrades to "nothing learned yet".
+            # Worst case one provider 400 that record_reasoning_field_rejection already handles.
+            if str(exc) != "permission_denied":
+                raise
+            stored = []
         for entry in stored if isinstance(stored, list) else ():
             if isinstance(entry, list) and len(entry) == 4 and isinstance(entry[3], list):
                 routes.setdefault(tuple(entry[:3]), set()).update(k for k in entry[3] if k in _ALL_CARRIERS)
