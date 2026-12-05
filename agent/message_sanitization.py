@@ -1005,7 +1005,14 @@ def record_reasoning_field_rejection(agent: Any, error_body: Any, sent_messages:
     routes.setdefault(reasoning_route_key(agent), set()).update(new)
     patcher = getattr(getattr(agent, "_session_db", None), "patch_session_model_config", None)
     if callable(patcher) and getattr(agent, "session_id", None) and not getattr(agent, "_persist_disabled", False):
-        patcher(agent.session_id, {_REJECTION_MODEL_CONFIG_KEY: [[*key, sorted(v)] for key, v in sorted(routes.items())]})
+        try:
+            patcher(agent.session_id, {_REJECTION_MODEL_CONFIG_KEY: [[*key, sorted(v)] for key, v in sorted(routes.items())]})
+        except Exception as exc:
+            # Best-effort persist: the rejection is already learned in memory above. An owner-refused
+            # write keeps it for this process; any other persist error still raises.
+            if str(exc) != "permission_denied":
+                raise
+            logger.warning("Reasoning field rejection %s kept in memory only: session model_config write refused", sorted(new))
     return frozenset(new)
 
 
