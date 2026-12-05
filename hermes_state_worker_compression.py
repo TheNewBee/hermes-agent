@@ -146,6 +146,12 @@ class CompressionSnapshot:
         allowed = self._session_lineage_root_to_tip(assigned)
         allowed += self.get_compression_chain(assigned)
         if target not in allowed:
+            # Observability only: the error code stays 'permission_denied' (callers match it).
+            # Without the IDs the owner-side denial is untraceable from the worker log.
+            import logging
+            logging.getLogger(__name__).warning(
+                'worker owner denied read: assigned=%s target=%s allowed_count=%d',
+                assigned, target, len(allowed))
             raise RuntimeStoreError('permission_denied')
 
 
