@@ -4,12 +4,15 @@ No handler opens a connection or invokes a self-committing SessionDB method.
 """
 from typing import Any, Dict, List, Optional
 import json
+import logging
 from functools import partial
 import math
 import time
 
 from hermes_state_runtime import RuntimeStoreError, _text
 from hermes_state_compression import _claim_lease_row
+
+logger = logging.getLogger("hermes_state")
 
 
 def _fields(payload, required, optional=()):
@@ -148,10 +151,8 @@ class CompressionSnapshot:
         if target not in allowed:
             # Observability only: the error code stays 'permission_denied' (callers match it).
             # Without the IDs the owner-side denial is untraceable from the worker log.
-            import logging
-            logging.getLogger(__name__).warning(
-                'worker owner denied read: assigned=%s target=%s allowed_count=%d',
-                assigned, target, len(allowed))
+            logger.warning('worker owner denied read: assigned=%s target=%s allowed_count=%d',
+                           assigned, target, len(allowed))
             raise RuntimeStoreError('permission_denied')
 
 
