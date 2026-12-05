@@ -12,6 +12,7 @@ soft-deleted Undo/Rewind rows (``active=0, compacted=0``) — that remains the
 job of ``include_inactive`` (audit / debug reads).
 """
 
+import run_agent  # noqa: F401
 import json
 import sqlite3
 import tracemalloc

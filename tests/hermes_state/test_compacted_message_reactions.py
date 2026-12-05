@@ -1,5 +1,6 @@
 """Visible archived messages keep the same once-only reaction contract."""
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

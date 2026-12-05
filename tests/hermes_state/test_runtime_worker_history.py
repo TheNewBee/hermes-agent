@@ -1,4 +1,5 @@
 """Read receipts preserve replay markers and distinct cache/attribution roots."""
+import run_agent  # noqa: F401
 from types import SimpleNamespace
 
 import pytest

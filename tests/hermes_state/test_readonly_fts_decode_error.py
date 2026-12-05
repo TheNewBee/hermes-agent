@@ -1,5 +1,6 @@
 """Test that read-only SessionDB survives invalid UTF-8 in FTS content (issue #98924)."""
 
+import run_agent  # noqa: F401
 import sqlite3
 from pathlib import Path
 

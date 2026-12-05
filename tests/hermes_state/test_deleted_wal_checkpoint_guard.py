@@ -11,6 +11,7 @@ converts the contained split-brain into page corruption in the main DB — exact
 incident's close-time damage.
 """
 
+import run_agent  # noqa: F401
 import sys
 from pathlib import Path
 from unittest.mock import ANY, patch

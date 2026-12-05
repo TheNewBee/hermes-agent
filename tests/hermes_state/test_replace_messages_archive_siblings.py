@@ -18,6 +18,7 @@ Behavior contract on a fresh (never-compacted) session: every row is
 also pinned below.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

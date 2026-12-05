@@ -6,6 +6,7 @@ sibling writer holds the store; the automatic producer must skip for the same re
 generation under a live holder is what leaves every agent refusing turns. It only ever skips.
 """
 
+import run_agent  # noqa: F401
 import subprocess
 import sys
 

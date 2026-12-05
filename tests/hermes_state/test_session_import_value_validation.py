@@ -11,6 +11,7 @@ with HTTP 500. Regression for #63954 (validation shape reused from PR #63956 by 
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 
 import pytest

@@ -1,4 +1,5 @@
 """Rewind fences the generation and preserves archived history."""
+import run_agent  # noqa: F401
 import pytest
 from hermes_state import SessionDB
 import hermes_state_runtime as rt

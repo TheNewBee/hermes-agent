@@ -5,6 +5,7 @@ rebuild / fail-open cannot help: they operate on a generation mismatch.
 The store must fail loudly instead of limping.
 """
 
+import run_agent  # noqa: F401
 import json
 import os
 import shutil

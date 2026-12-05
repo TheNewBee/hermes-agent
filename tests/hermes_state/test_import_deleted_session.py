@@ -5,6 +5,7 @@ fine and then refuse every turn. ``import_sessions`` (behind ``adopt_session_lin
 the runtime ``import`` mutation both refuse such an id when they read the payload, and write
 nothing. An id a housekeeping sweep retired restores once its fence ages out, as before.
 """
+import run_agent  # noqa: F401
 import pytest
 
 import hermes_state_runtime as rt

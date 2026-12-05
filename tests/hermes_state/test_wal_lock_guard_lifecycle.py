@@ -6,6 +6,7 @@ raced a live caller came back unguarded; the periodic checkpoint's guard refresh
 descriptor NUMBER mistook a recycled fd for a surviving lock. Linux-only: OFD locks + ``/proc``.
 """
 
+import run_agent  # noqa: F401
 import os
 import sqlite3
 import subprocess

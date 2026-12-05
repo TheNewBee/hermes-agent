@@ -21,6 +21,7 @@ that must NOT grow with it: the model-fed projection stays compressed, and
 soft-deleted Undo/Rewind rows stay hidden.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

@@ -5,6 +5,7 @@ Covers ``classify_session_status`` (pure last-message shape → status) and
 the delete wiring the picker's 'd' key relies on.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

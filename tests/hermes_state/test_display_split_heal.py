@@ -15,6 +15,7 @@ compaction write path (not the read path) so paged display reads stay bounded
 in the size of the page, not the transcript.
 """
 
+import run_agent  # noqa: F401
 from hermes_state import SessionDB
 
 

@@ -1,3 +1,4 @@
+import run_agent  # noqa: F401
 import time
 from contextlib import closing
 import pytest

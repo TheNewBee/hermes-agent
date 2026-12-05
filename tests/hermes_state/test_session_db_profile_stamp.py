@@ -8,6 +8,7 @@ consumers (desktop sidebar scope matching, ``@session:<profile>/<id>`` deep
 links). Stores outside the profile tree must NOT guess — they keep NULL.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 
 import pytest

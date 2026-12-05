@@ -13,6 +13,7 @@ retries the canonical write immediately. Live search degrades to canonical
 rebuild later, outside the failed live write/search operation.
 """
 
+import run_agent  # noqa: F401
 import json
 import logging
 import os

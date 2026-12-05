@@ -18,6 +18,7 @@ rides out long holds, and exhausted patience raises an error that names
 the real cause instead of reading like disk damage.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 import threading
 import time

@@ -22,6 +22,7 @@ Two independent layers are asserted here:
    logged without invalidating the already-durable write.
 """
 
+import run_agent  # noqa: F401
 import threading
 import time
 

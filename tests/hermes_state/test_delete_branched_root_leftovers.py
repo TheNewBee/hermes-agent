@@ -2,6 +2,7 @@
 its ``_branched_from`` naming the deleted segment, and the delete's tombstones age out after the retry
 horizon. The retired-session marker does not, so that name can never be issued to a new session the
 surviving branch would then claim as its parent."""
+import run_agent  # noqa: F401
 import time
 
 import pytest

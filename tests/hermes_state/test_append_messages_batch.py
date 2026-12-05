@@ -6,6 +6,7 @@ append_message, is atomic (all rows or none), and aggregates the session
 counters in one UPDATE.
 """
 
+import run_agent  # noqa: F401
 import json
 import sqlite3
 

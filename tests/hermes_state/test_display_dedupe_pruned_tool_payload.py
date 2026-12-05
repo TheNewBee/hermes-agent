@@ -10,6 +10,7 @@ ids; tool RESULT rows keep their content key so the archived full output is
 never folded into its pruned stub. These tests pin both directions (rewritten
 calls collapse without losing the original output, distinct calls do not merge).
 """
+import run_agent  # noqa: F401
 import json
 
 import pytest

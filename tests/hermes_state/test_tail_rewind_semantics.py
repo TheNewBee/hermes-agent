@@ -29,6 +29,7 @@ And at the compressor boundary:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from pathlib import Path
 
 import pytest

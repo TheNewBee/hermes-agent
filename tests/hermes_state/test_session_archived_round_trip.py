@@ -9,6 +9,7 @@ exports) keep meaning live rows.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 
 from hermes_state import SessionDB

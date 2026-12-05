@@ -1,4 +1,5 @@
 """Worker receipts cover the real transcript serializer, not a text-only substitute."""
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

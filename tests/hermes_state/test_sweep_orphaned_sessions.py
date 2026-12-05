@@ -16,6 +16,7 @@ to be older than the cutoff:
   actively producing messages.
 """
 
+import run_agent  # noqa: F401
 import threading
 import time
 

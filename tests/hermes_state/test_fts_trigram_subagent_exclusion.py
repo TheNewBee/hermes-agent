@@ -7,6 +7,7 @@ word index; only the trigram (CJK substring) shadow index skips them.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

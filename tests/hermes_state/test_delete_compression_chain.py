@@ -20,6 +20,7 @@ of them, but not all"). Invariants this module locks in:
    every other lineage and standalone row survives untouched.
 """
 
+import run_agent  # noqa: F401
 from hermes_state import SessionDB
 
 

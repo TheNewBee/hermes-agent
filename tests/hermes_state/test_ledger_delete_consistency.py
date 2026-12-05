@@ -3,6 +3,7 @@ with the ``session_admissions`` / ``worker_executions`` ledger (ON DELETE RESTRI
 
 Reported by @GodsBoy and @ahrazzle on #106742; fix shape by @dialapus.
 """
+import run_agent  # noqa: F401
 import logging
 import time
 from contextlib import closing

@@ -8,6 +8,7 @@ snapshot remains the compare-and-swap proof for the version we actually loaded.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.context_compressor import _DB_PERSISTED_MARKER

@@ -14,6 +14,7 @@ probe must survive arbitrary churn, and an index left reading raw ``messages``
 must realign once, on open.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 
 import pytest

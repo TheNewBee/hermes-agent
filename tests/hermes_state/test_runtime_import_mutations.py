@@ -1,4 +1,5 @@
 """Import rows and retry receipt either commit together or not at all."""
+import run_agent  # noqa: F401
 import sqlite3
 import pytest
 from hermes_state import SessionDB

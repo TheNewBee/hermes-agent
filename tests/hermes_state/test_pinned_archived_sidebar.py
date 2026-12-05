@@ -5,6 +5,7 @@ The sidebar calls ``list_sessions_rich`` with ``include_archived=False`` and
 inherit the archived constraint, and the stale-session sweep must not archive
 a pinned row.
 """
+import run_agent  # noqa: F401
 import time
 
 import pytest

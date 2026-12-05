@@ -7,6 +7,7 @@ layouts, so the next layout bump would be stamped current while still stale.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import contextlib
 import io
 import os

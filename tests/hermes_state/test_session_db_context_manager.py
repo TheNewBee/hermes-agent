@@ -22,6 +22,7 @@ connection still holds POSIX locks on that inode, so descriptor counts lag the
 real connection count and make such assertions flaky.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

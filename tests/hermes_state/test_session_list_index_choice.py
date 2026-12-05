@@ -6,6 +6,7 @@ it: every listed session then reads all of its message rows (≈0.5 GB per sideb
 store before this fix).
 """
 
+import run_agent  # noqa: F401
 import re
 import sqlite3
 

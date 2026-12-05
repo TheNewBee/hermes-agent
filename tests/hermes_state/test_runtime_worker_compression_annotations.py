@@ -1,4 +1,5 @@
 """Compaction receipts must refresh the producer's row identities."""
+import run_agent  # noqa: F401
 import pytest
 
 from agent.runtime_session_store import RuntimeSessionStore

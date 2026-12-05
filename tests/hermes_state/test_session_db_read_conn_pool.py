@@ -35,6 +35,7 @@ holds POSIX locks on that inode, so raw descriptor counts lag the real
 connection count and make such assertions flaky.
 """
 
+import run_agent  # noqa: F401
 import hermes_state_readpool
 import queue
 import sqlite3

@@ -4,6 +4,7 @@ Older releases also stamp ``schema_version`` 31 and never refuse a newer schema,
 itself has to carry the refusal: their ``sessions delete`` / ``prune`` used to die on the bare
 ``FOREIGN KEY constraint failed`` of the ``ON DELETE RESTRICT`` ledgers (jquesnelle, #106742).
 """
+import run_agent  # noqa: F401
 import sqlite3
 from contextlib import closing
 

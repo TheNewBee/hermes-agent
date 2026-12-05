@@ -27,6 +27,7 @@ than monkeypatching the helpers, and assert the deferral is honoured at both
 the primitive and the behavior level.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 import sys
 from pathlib import Path

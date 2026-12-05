@@ -7,6 +7,7 @@ archives those unseen rows: they leave the model's history without being in the 
 tail must not leave its originals summarized beside the live copy either.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from agent.agent_runtime_helpers import repair_message_sequence

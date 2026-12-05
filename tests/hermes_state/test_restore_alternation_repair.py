@@ -11,6 +11,7 @@ Default (``repair_alternation=False``) must stay verbatim: inspection and
 export consumers (trace upload, context guard) read the transcript as-is.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

@@ -2,6 +2,7 @@
 they need the removed rows' identities, but never their bodies: ``assert_resume_safe`` does not count
 those rows, and repeated in-place compaction leaves one removed copy of the carried tail per round
 (review of #140971). Real SessionDB, real ``archive_and_compact``."""
+import run_agent  # noqa: F401
 import sqlite3
 
 from hermes_state import SessionDB

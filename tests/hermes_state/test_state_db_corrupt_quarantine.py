@@ -9,6 +9,7 @@ stopped opening at all. Once structural corruption is observed on a handle
 the only safe policy is to stop touching the file.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 
 import pytest

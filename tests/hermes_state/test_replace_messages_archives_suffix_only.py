@@ -8,6 +8,7 @@ transcript on every rewind/edit with nothing pruning it.  Invariants pinned:
 - the kept prefix keeps its row ids across rounds (stable ids prove no re-insert).
 """
 
+import run_agent  # noqa: F401
 from hermes_state import SessionDB
 
 

@@ -4,6 +4,7 @@ Real SQLite fixtures: SQLite dynamic typing lets a TEXT cell or a garbage double
 timestamp column (#102399, #102352, #99959). Never monkeypatch the coercion helper.
 """
 
+import run_agent  # noqa: F401
 import argparse
 import logging
 import sqlite3

@@ -1,4 +1,5 @@
 """Deletion removes history but retains exact, scoped terminal evidence."""
+import run_agent  # noqa: F401
 import sqlite3
 from types import SimpleNamespace
 

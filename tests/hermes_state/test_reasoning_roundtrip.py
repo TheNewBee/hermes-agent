@@ -8,6 +8,7 @@ get_messages() into replace_messages() — must not re-encode that TEXT,
 or the forked session replays with reasoning fields decoding to strings
 and every isinstance(..., list) consumer silently drops them.
 """
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

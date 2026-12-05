@@ -1,5 +1,6 @@
 """Owner-reserved delegated children of a worker execution (#141793): the owner mints every child,
 caps them, scopes their writes to their own row, and retires them with their parent."""
+import run_agent  # noqa: F401
 import os
 from functools import partial
 

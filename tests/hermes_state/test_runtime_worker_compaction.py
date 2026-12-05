@@ -1,4 +1,5 @@
 """Watermarked compaction and rotation share the worker receipt transaction."""
+import run_agent  # noqa: F401
 import pytest
 
 

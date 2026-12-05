@@ -1,4 +1,5 @@
 """Physical worker rotation cannot re-key an accepted input or unblock its FIFO."""
+import run_agent  # noqa: F401
 import pytest
 
 from agent.runtime_session_store import RuntimeSessionStore

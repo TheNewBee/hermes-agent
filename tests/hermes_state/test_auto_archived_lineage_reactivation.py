@@ -6,6 +6,7 @@ compressed, the fresh tip was inserted with ``archived=0`` under the archived
 root, so the live chat stayed invisible. A DELIBERATE archive (user/API/CLI)
 must keep hiding the chat through the same re-activation.
 """
+import run_agent  # noqa: F401
 import time
 
 import pytest

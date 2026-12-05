@@ -16,6 +16,7 @@ on PR #93200 — the bug is cross-process ownership, so monkeypatched helpers
 prove nothing.
 """
 
+import run_agent  # noqa: F401
 import contextlib
 import errno
 import subprocess

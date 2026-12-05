@@ -5,6 +5,7 @@ already exists". Only families whose vtable row is absent may be repaired; a hea
 shadows must survive untouched.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 
 from hermes_state import SessionDB

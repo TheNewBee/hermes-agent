@@ -33,6 +33,7 @@ These tests pin the counter drift as real, and pin the sweep's refusal to act
 on it.
 """
 
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

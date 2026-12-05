@@ -16,6 +16,7 @@ lands. These tests exercise the REAL SessionDB against a real sqlite file —
 no mocks of the code under test.
 """
 
+import run_agent  # noqa: F401
 import logging
 import threading
 

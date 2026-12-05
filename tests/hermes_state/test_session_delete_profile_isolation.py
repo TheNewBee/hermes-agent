@@ -11,6 +11,7 @@ temp HERMES_HOME — two profile databases, no mocks — and shows:
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 from hermes_state import SessionDB
 
 

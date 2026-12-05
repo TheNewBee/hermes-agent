@@ -10,6 +10,7 @@ clone, kept by every re-insert of the same dict and left alone by row-addressed 
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import copy
 import json
 import re

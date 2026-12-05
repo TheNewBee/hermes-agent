@@ -8,6 +8,7 @@ transaction committed only in the retired WAL is recoverable from the capture al
 the writer process has exited.
 """
 
+import run_agent  # noqa: F401
 import hashlib
 import json
 import os

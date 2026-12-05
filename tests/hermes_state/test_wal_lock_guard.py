@@ -8,6 +8,7 @@ after update"). ``hermes_state_lockguard`` re-holds the same ranges as OFD locks
 close cannot cancel. Linux-only: the scenario needs ``/proc``-visible POSIX lock semantics.
 """
 
+import run_agent  # noqa: F401
 import os
 import sqlite3
 import subprocess

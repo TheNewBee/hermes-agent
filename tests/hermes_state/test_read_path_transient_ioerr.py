@@ -1,5 +1,6 @@
 """#100871: a transient SQLITE_IOERR on a warm pooled read connection is retried on the same
 connection, then surfaced -- never quarantined, never a close+reopen."""
+import run_agent  # noqa: F401
 import sqlite3
 
 import pytest

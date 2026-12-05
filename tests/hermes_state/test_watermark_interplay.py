@@ -16,6 +16,7 @@ watermark) as if they were carried-forward tail.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sqlite3
 from pathlib import Path
 

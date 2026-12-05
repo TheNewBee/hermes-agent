@@ -18,6 +18,7 @@ SessionDB handle. Related to #87723 and #89789.
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import sqlite3
 import threading
 from pathlib import Path

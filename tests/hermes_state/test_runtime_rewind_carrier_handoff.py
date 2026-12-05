@@ -1,4 +1,5 @@
 """An owner ``rewind`` of a composite compaction carrier keeps its handoff (main parity)."""
+import run_agent  # noqa: F401
 from agent.context_compressor import HISTORICAL_TASK_HEADING, SUMMARY_PREFIX, _SUMMARY_END_MARKER
 from hermes_state import SessionDB
 import hermes_state_runtime as rt

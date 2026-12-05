@@ -1,4 +1,5 @@
 """A pin covers the whole conversation, including segments compression publishes after it."""
+import run_agent  # noqa: F401
 import time
 from contextlib import closing
 

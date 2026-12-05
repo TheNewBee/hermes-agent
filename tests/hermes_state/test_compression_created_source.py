@@ -3,6 +3,7 @@
 Automatic compression does not create the child again, so the worker's ``usage.main``
 is the write that fills the column, and it carries the surface to the NULL root.
 """
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

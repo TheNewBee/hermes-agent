@@ -13,6 +13,7 @@ predecessor only when the evidence is unambiguous, and adoption must make
 the repaired row win recovery from then on.
 """
 
+import run_agent  # noqa: F401
 import time
 
 import pytest

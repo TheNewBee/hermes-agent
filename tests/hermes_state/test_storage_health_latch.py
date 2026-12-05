@@ -7,6 +7,7 @@ history. ``hermes_state_health`` is now the one latch: readers, writers and the 
 probe publish into it, and every surface below reads it.
 """
 
+import run_agent  # noqa: F401
 import sqlite3
 
 import pytest

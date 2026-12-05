@@ -5,6 +5,7 @@ committed append fail with ``IntegrityError: constraint failed`` while ``PRAGMA 
 the FTS5 ``integrity-check`` command and ``MATCH`` all report healthy. The write probe must
 report it (and the repair must heal it) without any mocked detector.
 """
+import run_agent  # noqa: F401
 import sqlite3
 import time
 import uuid

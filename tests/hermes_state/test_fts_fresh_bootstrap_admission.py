@@ -1,5 +1,6 @@
 """Fresh state.db FTS bootstrap must honor cross-process rebuild admission."""
 
+import run_agent  # noqa: F401
 import sqlite3
 import subprocess
 import sys

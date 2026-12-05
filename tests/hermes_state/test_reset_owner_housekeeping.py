@@ -4,6 +4,7 @@ A local reset keeps policy/FIFO/generation on the creation id and advances the r
 physical child. Retention and empty-session sweeps age the ended root on its own; deleting it
 would leave the child's history behind with no owner to admit into or restore from.
 """
+import run_agent  # noqa: F401
 import time
 import uuid
 from contextlib import closing

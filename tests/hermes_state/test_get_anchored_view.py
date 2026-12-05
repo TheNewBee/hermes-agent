@@ -4,6 +4,7 @@ Used by the discovery shape of session_search: an FTS5 match becomes the
 anchor, the call returns goal (bookend_start) + match (window) + resolution
 (bookend_end) in a single round trip, no LLM.
 """
+import run_agent  # noqa: F401
 import pytest
 
 from hermes_state import SessionDB

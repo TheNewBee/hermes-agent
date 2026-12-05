@@ -4,6 +4,7 @@ of its current physical segment (JoaoMarcos44 R1, andrexibiza 8, dokterdok corr-
 Canonical reset keeps the creation id S0 as the owner (policy, FIFO, generation) and moves the
 transcript to child S1; a follower queued on S0 runs against S1. Deleting or sweeping S1 alone
 used to retire S0's policy and leave the queued admission with nothing to run on."""
+import run_agent  # noqa: F401
 from contextlib import closing
 import time
 

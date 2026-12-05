@@ -1,5 +1,6 @@
 """Session export timing evidence."""
 
+import run_agent  # noqa: F401
 from hermes_state import SessionDB
 
 

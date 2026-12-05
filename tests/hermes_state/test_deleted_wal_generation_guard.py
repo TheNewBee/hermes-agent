@@ -7,6 +7,7 @@ fail closed on both the open and write paths instead of creating the second
 generation.
 """
 
+import run_agent  # noqa: F401
 import errno
 import gc
 import os

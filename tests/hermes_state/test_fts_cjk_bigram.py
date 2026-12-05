@@ -4,6 +4,7 @@ Builds the loadable tokenizer from native/fts5_cjk/fts5_cjk.c on the fly;
 skips when no C toolchain / extension loading is available.
 """
 
+import run_agent  # noqa: F401
 import shutil
 import sqlite3
 import subprocess

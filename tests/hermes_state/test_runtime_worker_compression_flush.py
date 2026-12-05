@@ -1,5 +1,7 @@
 """Compression's pre-publication flush uses the ordinary annotated append helper."""
 
+import run_agent  # noqa: F401
+
 
 def test_compression_flush_returns_canonical_annotations_and_keeps_turn_guard(worker):
     db, store = worker

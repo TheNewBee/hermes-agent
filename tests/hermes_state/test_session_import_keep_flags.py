@@ -9,6 +9,7 @@ auto_archived a chat the idle sweep archived came back as a manual archive that 
 
 from __future__ import annotations
 
+import run_agent  # noqa: F401
 import json
 import time
 

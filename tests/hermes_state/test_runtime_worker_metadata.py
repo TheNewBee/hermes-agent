@@ -1,4 +1,5 @@
 """Ranked labels and exact provider-side data share assignment receipts."""
+import run_agent  # noqa: F401
 import time
 
 import pytest

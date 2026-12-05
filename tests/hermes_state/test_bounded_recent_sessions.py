@@ -1,5 +1,6 @@
 """Regression coverage for latency-bounded recent-session browsing."""
 
+import run_agent  # noqa: F401
 import sqlite3
 import time
 
