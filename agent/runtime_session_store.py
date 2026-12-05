@@ -344,10 +344,24 @@ class RuntimeSessionStore(RuntimeSessionCompressionMixin, RuntimeSessionLifecycl
                     self.journal = candidate
                     results.append(result)
             except Exception as exc:
+                # The owner refuses a denied receipt in a rolled-back transaction: nothing was
+                # stored, so the sole pending entry is withdrawn and the sequence reused. The
+                # refusal is per call and must not latch the whole execution (it did, 2026-12-04).
+                if str(exc) == 'permission_denied' and self._withdraw_refused_head():
+                    raise
                 self.failure = str(exc)
                 raise
             self.failure = None
             return results
+
+    def _withdraw_refused_head(self):
+        pending = self.journal['pending']
+        if len(pending) != 1:
+            return False
+        candidate = dict(self.journal, pending=[], next_sequence=pending[0]['sequence'])
+        self._save(candidate)
+        self.journal = candidate
+        return True
 
     def adopt(self, epoch):
         """Install only a separately verified worker.adopt result; never self-adopt."""
