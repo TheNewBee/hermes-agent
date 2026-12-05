@@ -6,6 +6,7 @@ permission_denied, and the worker then re-raised that stored failure at close.
 """
 import pytest
 
+import run_agent  # noqa: F401  (real-home guard: import at collection, not inside a test body)
 from agent.runtime_session_store import RuntimeSessionStore
 from hermes_state import SessionDB
 from hermes_state_runtime import begin_runtime_epoch, mutate_worker_execution, register_worker_execution
@@ -70,6 +71,31 @@ def test_worker_can_read_its_own_compression_child(tmp_path):
         try:
             mutate_worker_execution(db, **scope, sequence=store.journal['next_sequence'],
                                     operation='compression.history', payload=dict(target='tip', **_HISTORY))
+        finally:
+            store.close()
+    finally:
+        db.close()
+
+
+def test_worker_can_read_its_own_resume_target_past_a_non_compression_child(tmp_path):
+    # Regression: after a lease wait the turn reloads from resolve_resume_session_id(assigned), which
+    # walks parent_session_id past the compression tip to the node holding the newest messages. The
+    # owner allow-list (lineage + compression chain) did not cover that node, so the worker's own
+    # read was refused with permission_denied.
+    db = SessionDB(tmp_path / 'state.db')
+    try:
+        db.create_session('root', 'cli', system_prompt='root prefix')
+        db.append_message('root', role='user', content='first')
+        db.end_session('root', 'compression')
+        db.create_session('tip', 'cli', parent_session_id='root', system_prompt='root prefix')
+        db.create_session('deep', 'cli', parent_session_id='tip', system_prompt='root prefix')
+        db.append_message('deep', role='user', content='newer turn')
+        resume = db.resolve_resume_session_id('root')
+        assert resume == 'deep'
+        store, scope = _store(db, tmp_path, 'root')
+        try:
+            mutate_worker_execution(db, **scope, sequence=store.journal['next_sequence'],
+                                    operation='compression.history', payload=dict(target=resume, **_HISTORY))
         finally:
             store.close()
     finally:

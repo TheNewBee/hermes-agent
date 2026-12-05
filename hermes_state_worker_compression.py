@@ -148,6 +148,11 @@ class CompressionSnapshot:
         # Attribution ancestry is readable; unrelated siblings and foreign trees are not.
         allowed = self._session_lineage_root_to_tip(assigned)
         allowed += self.get_compression_chain(assigned)
+        # The worker's own resume target (where its turn reloads from after a lease wait) is its own
+        # session. Only that exact redirect is added, so siblings and foreign trees stay denied.
+        resume = self.resolve_resume_session_id(assigned)
+        if resume:
+            allowed.append(resume)
         if target not in allowed:
             # Observability only: the error code stays 'permission_denied' (callers match it).
             # Without the IDs the owner-side denial is untraceable from the worker log.
