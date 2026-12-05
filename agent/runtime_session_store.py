@@ -358,6 +358,10 @@ class RuntimeSessionStore(RuntimeSessionCompressionMixin, RuntimeSessionLifecycl
         pending = self.journal['pending']
         if len(pending) != 1:
             return False
+        # Evidence for the refused call: the 2026-12-04 owner logs carried no target identifiers.
+        logger.warning('worker read refused by owner: operation=%s target=%s session=%s',
+                       pending[0]['operation'], (pending[0].get('payload') or {}).get('target'),
+                       self.scope.get('session_id'))
         candidate = dict(self.journal, pending=[], next_sequence=pending[0]['sequence'])
         self._save(candidate)
         self.journal = candidate
