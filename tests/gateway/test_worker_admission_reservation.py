@@ -8,6 +8,7 @@ import psutil
 from hermes_cli.process_identity import process_birth
 import pytest
 
+import run_agent  # noqa: F401 -- settle bootstrap recovery before the home-I/O guard is installed
 from hermes_state import SessionDB
 from hermes_state_runtime import (admit_session_input, begin_runtime_epoch, claim_session_input,
                                   register_worker_execution, settle_session_input)

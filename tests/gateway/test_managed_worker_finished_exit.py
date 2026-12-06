@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import run_agent  # noqa: F401 -- settle bootstrap recovery before the home-I/O guard is installed
 from gateway.session_contract import Principal, SessionRef
 
 CHILD = """import json, os, sys, time, psutil
