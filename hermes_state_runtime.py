@@ -694,12 +694,19 @@ def _worker_public(row):
     return result
 
 
+def _refuse(check, **detail):
+    """Owner refusal: the wire error stays permission_denied; the log names the failed check."""
+    import logging
+    logging.getLogger(__name__).warning('worker state refused: check=%s detail=%s', check, detail)
+    return RuntimeStoreError('permission_denied')
+
+
 def _worker_assignment(conn, execution_id, session_id, generation):
     row = conn.execute('SELECT * FROM worker_executions WHERE execution_id=?', (execution_id,)).fetchone()
     if row is None:
         raise RuntimeStoreError('not_found')
     if row['session_id'] != session_id:
-        raise RuntimeStoreError('permission_denied')
+        raise _refuse('assignment:session', execution_id=execution_id)
     if (type(generation) is not int or row['generation'] != generation
             or _session(conn, session_id)['runtime_generation'] != generation):
         raise RuntimeStoreError('stale_generation')
@@ -767,7 +774,7 @@ def adopt_worker_execution(db, *, epoch: int, execution_id: str, session_id: str
         if row['status'] == 'terminal':
             raise RuntimeStoreError('stale_generation')
         if not hmac.compare_digest(row['adoption_digest'], digest):
-            raise RuntimeStoreError('permission_denied')
+            raise _refuse('write:adoption_digest', execution_id=execution_id)
         # An admission-reserved worker reports to the reserving owner over that owner's pipes and
         # dies with them, so only its same-epoch handshake adopts it. A late handshake reaching a
         # restarted owner would re-arm the recovered `unknown` admission as `started` with nobody
@@ -830,7 +837,7 @@ def _worker_append(db, conn, session_id, payload):
         if '_row_id' in msg and not conn.execute(
                 'SELECT 1 FROM messages WHERE id=? AND session_id=?',
                 (msg['_row_id'], session_id)).fetchone():
-            raise RuntimeStoreError('permission_denied')
+            raise _refuse('transcript:row_outside_session', session_id=session_id)
     holder = payload.get('turn_lease_holder')
     if holder is not None:
         _text(holder)
