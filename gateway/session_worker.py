@@ -5,6 +5,7 @@ the owner on its parent's receipt stream (gateway/session_worker_child.py), neve
 """
 import asyncio
 import hmac
+import logging
 import os
 
 from gateway.session_admission import admission_fingerprint
@@ -12,6 +13,13 @@ from hermes_state_runtime import (
     RuntimeStoreError, _secret_digest, adopt_worker_execution,
     mutate_worker_execution, register_worker_execution,
 )
+
+logger = logging.getLogger(__name__)
+
+def _deny(check, **detail):
+    """Owner refusal: the wire error stays permission_denied; the log names the failed check."""
+    logger.warning('worker persist refused by owner: check=%s detail=%s', check, detail)
+    return RuntimeStoreError('permission_denied')
 
 _SCOPE = {'profile_id', 'session_id', 'execution_id', 'generation', 'pid', 'birth', 'secret'}
 
@@ -22,7 +30,7 @@ def _claim(connection, ref, params):
     if params.get('profile_id') != authority.profile_id or connection.actor.profile_id != authority.profile_id:
         raise RuntimeStoreError('profile_mismatch')
     if not connection.actor.capabilities:
-        raise RuntimeStoreError('permission_denied')
+        raise _deny('claim:capabilities')
     pid, birth = params.get('pid'), params.get('birth')
     secret = params.get('secret')
     if (type(pid) is not int or pid <= 0 or pid == os.getpid()
@@ -31,10 +39,14 @@ def _claim(connection, ref, params):
     try:
         process = psutil.Process(pid)
         from hermes_cli.process_identity import process_birth
-        if (process_birth(process) != birth or not process.is_running()
-                or process.status() == psutil.STATUS_ZOMBIE
-                or process.username() != psutil.Process().username()):
-            raise RuntimeStoreError('permission_denied')
+        if process_birth(process) != birth:
+            raise _deny('claim:pid_birth', pid=pid)
+        if not process.is_running():
+            raise _deny('claim:not_running', pid=pid)
+        if process.status() == psutil.STATUS_ZOMBIE:
+            raise _deny('claim:zombie', pid=pid)
+        if process.username() != psutil.Process().username():
+            raise _deny('claim:username', pid=pid)
     except psutil.Error as exc:
         raise RuntimeStoreError('worker_not_live') from exc
     # Reuse the durable adoption digest as the producer claim. Changing any
@@ -55,11 +67,11 @@ def _verify(connection, ref, params, claim):
         if row is None:
             raise RuntimeStoreError('not_found')
         if row['session_id'] != target:
-            raise RuntimeStoreError('permission_denied')
+            raise _deny('verify:session_target', execution_id=params['execution_id'])
         if type(params['generation']) is not int or row['generation'] != params['generation']:
             raise RuntimeStoreError('stale_generation')
         if not hmac.compare_digest(row['adoption_digest'], _secret_digest(claim)):
-            raise RuntimeStoreError('permission_denied')
+            raise _deny('verify:adoption_digest', execution_id=params['execution_id'])
 
 
 async def worker_request(connection, ref, params, *, operation):
@@ -88,7 +100,7 @@ async def worker_request(connection, ref, params, *, operation):
         return await asyncio.to_thread(register_worker_execution, authority.db, epoch=authority.epoch,
             **scope, kind='compute', adoption_secret=claim, require_idle=True)
     if 'worker:adopt' not in connection.actor.capabilities:
-        raise RuntimeStoreError('permission_denied')
+        raise _deny('request:worker_adopt_capability', operation=operation)
     _verify(connection, ref, params, claim)
     if operation == 'adopt':
         return await asyncio.to_thread(adopt_worker_execution, authority.db, epoch=authority.epoch,
