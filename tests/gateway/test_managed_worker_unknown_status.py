@@ -12,7 +12,7 @@ from gateway.session_contract import Principal, SessionRef
 CHILD = """import json, os, sys, psutil
 me = psutil.Process()
 out = os.fdopen(os.dup(sys.stdout.fileno()), 'wb', buffering=0)
-out.write((json.dumps({'type': 'hello', 'pid': me.pid, 'birth': me.create_time(),
+out.write((json.dumps({'type': 'hello', 'pid': me.pid, 'birth': me._proc.create_time(monotonic=True) if psutil.LINUX or psutil.MACOS else me.create_time(),
                        'ancestors': [p.pid for p in me.parents()[:3]]}) + '\\n').encode())
 for line in sys.stdin.buffer:
     out.write(b'{"type": "bogus"}\\n')

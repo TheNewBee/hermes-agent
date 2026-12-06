@@ -72,11 +72,16 @@ def process_birth(proc) -> float:
     gateway owner and a freshly spawned worker read different births for the same process, and
     the exact identity match refused every managed worker (#140580). The kernel's own start
     (``monotonic=True``: the unadjusted ``kinfo_proc`` epoch start) is what every process sees.
-    Other platforms keep ``create_time()``: Linux and Windows apply no per-process reference.
+    Linux ``create_time()`` adds ``/proc/stat`` btime, re-read on every call, and btime moves on
+    every wall-clock step (WSL2 time sync steps it ~every 35 s): the owner's re-read of a live
+    worker stopped matching the birth the worker sent, and every later persist was refused
+    (2026-12-06 Codex probe). Linux therefore uses the jiffies-since-boot start, which never moves
+    (seconds since boot, not epoch: an equality identity only). Windows keeps ``create_time()``.
+    Wall-clock consumers (spawn ledger, update receipts) use :func:`_wall_create_time`.
     Raises ``psutil.Error`` like ``create_time()``.
     """
     import psutil
-    if getattr(psutil, "MACOS", False):
+    if getattr(psutil, "MACOS", False) or getattr(psutil, "LINUX", False):
         platform_proc = getattr(proc, "_proc", None)
         if platform_proc is not None:
             try:
@@ -86,12 +91,19 @@ def process_birth(proc) -> float:
     return float(proc.create_time())
 
 
+def _wall_create_time(proc) -> float:
+    """Unix-seconds start, as before the Linux monotonic birth: ledger rows and update markers are
+    compared with plain ``create_time()`` (``update_lock.process_create_time``)."""
+    import psutil
+    return float(proc.create_time()) if getattr(psutil, "LINUX", False) else process_birth(proc)
+
+
 def _process_create_time(pid: Optional[int] = None) -> Optional[float]:
-    """:func:`process_birth` of ``pid`` (default: this process); ``None`` when psutil can't say."""
+    """:func:`_wall_create_time` of ``pid`` (default: this process); ``None`` when psutil can't say."""
     try:
         import psutil
 
-        return process_birth(psutil.Process(os.getpid() if pid is None else pid))
+        return _wall_create_time(psutil.Process(os.getpid() if pid is None else pid))
     except Exception:
         return None
 
@@ -207,7 +219,7 @@ def _read_ledger_or_quarantine(path: Path) -> Optional[list[dict]]:
 
 def _same_incarnation(proc, create_time: Optional[float]) -> bool:
     """Does the live ``proc`` match a recorded ``create_time`` (2 s tolerance; ``None`` matches)?"""
-    return create_time is None or abs(process_birth(proc) - float(create_time)) < 2.0
+    return create_time is None or abs(_wall_create_time(proc) - float(create_time)) < 2.0
 
 
 def _pid_alive_matches(pid: int, create_time: Optional[float], *, strict: bool = False) -> Optional[bool]:
@@ -219,7 +231,7 @@ def _pid_alive_matches(pid: int, create_time: Optional[float], *, strict: bool =
     try:
         proc = psutil.Process(int(pid))
         if strict:
-            return (create_time is not None and process_birth(proc) == create_time
+            return (create_time is not None and _wall_create_time(proc) == create_time
                     and proc.is_running() and proc.status() != psutil.STATUS_ZOMBIE)
         # A zombie keeps its create_time until its parent reaps it, but it is already dead: the
         # dashboard stop check (``gateway.status._pid_exists``) books it stopped, so the ledger must

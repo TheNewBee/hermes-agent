@@ -71,7 +71,7 @@ CHILD = """import json, os, sys, psutil
 me = psutil.Process()
 out = os.fdopen(os.dup(sys.stdout.fileno()), 'wb', buffering=0)
 send = lambda f: out.write((json.dumps(f) + '\\n').encode())
-send({'type': 'hello', 'pid': me.pid, 'birth': me.create_time(), 'ancestors': [p.pid for p in me.parents()[:3]]})
+send({'type': 'hello', 'pid': me.pid, 'birth': me._proc.create_time(monotonic=True) if psutil.LINUX or psutil.MACOS else me.create_time(), 'ancestors': [p.pid for p in me.parents()[:3]]})
 for line in sys.stdin.buffer:
     for i in range(20):
         send({'type': 'delta', 'text': str(i)})

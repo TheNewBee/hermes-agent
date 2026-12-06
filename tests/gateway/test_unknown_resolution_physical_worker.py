@@ -7,6 +7,7 @@ import sys
 from types import SimpleNamespace
 
 import psutil
+from hermes_cli.process_identity import process_birth
 import pytest
 
 from hermes_state import SessionDB
@@ -14,7 +15,7 @@ import hermes_state_runtime as rt
 
 
 def hello(process):
-    return {'type': 'hello', 'pid': process.pid, 'birth': psutil.Process(process.pid).create_time(),
+    return {'type': 'hello', 'pid': process.pid, 'birth': process_birth(psutil.Process(process.pid)),
             'ancestors': [os.getpid()]}
 
 

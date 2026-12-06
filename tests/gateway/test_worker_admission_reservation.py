@@ -5,6 +5,7 @@ import sys
 from types import SimpleNamespace
 
 import psutil
+from hermes_cli.process_identity import process_birth
 import pytest
 
 from hermes_state import SessionDB
@@ -14,7 +15,7 @@ from hermes_state_runtime import (admit_session_input, begin_runtime_epoch, clai
 
 def hello(process):
     """A direct child's self-introduction (no launcher: chain length 0)."""
-    return {'type': 'hello', 'pid': process.pid, 'birth': psutil.Process(process.pid).create_time(), 'ancestors': [os.getpid()]}
+    return {'type': 'hello', 'pid': process.pid, 'birth': process_birth(psutil.Process(process.pid)), 'ancestors': [os.getpid()]}
 
 
 def test_started_admission_binds_only_exact_owned_process_and_principal(tmp_path):
@@ -119,7 +120,7 @@ async def test_input_queued_behind_a_live_worker_is_released_then_runs_when_it_f
     connection = SimpleNamespace(authority=authority, actor=actor)
     ref = SessionRef('p', 'owned')
     scope = {'profile_id': 'p', 'session_id': 'owned', 'execution_id': 'compute', 'generation': 0,
-             'pid': process.pid, 'birth': psutil.Process(process.pid).create_time(), 'secret': 'w' * 32}
+             'pid': process.pid, 'birth': process_birth(psutil.Process(process.pid)), 'secret': 'w' * 32}
     try:
         registered = await worker_request(connection, ref, scope | {'kind': 'compute'}, operation='register')
         # Native ingress waits on the admission it committed; a blocked FIFO must answer it.
@@ -209,13 +210,18 @@ def test_process_fingerprints_survive_a_clock_step_on_macos(stale_psutil_boot_re
         process.wait(timeout=5)
 
 
-def test_process_birth_is_create_time_where_psutil_applies_no_reference():
-    """Linux and Windows read ``create_time()`` unchanged, so every stored fingerprint and ledger
-    row written before KB-6 still matches there; on macOS with no step psutil returns the kernel
-    start unchanged too (``adjust_proc_create_time`` ignores |drift| < 1 s)."""
+def test_ledger_create_time_is_unchanged_wall_clock():
+    """Every stored ledger row and update marker written before still matches: the spawn ledger
+    reads plain ``create_time()`` on Linux and Windows (on macOS with no step psutil returns the
+    kernel start unchanged too). Worker births on Linux are the clock-step-stable start since boot
+    (tests/gateway/test_worker_birth_linux_clock_step.py)."""
     from gateway.status import get_process_start_time
-    from hermes_cli.process_identity import _pid_alive_matches, process_birth
+    from hermes_cli.process_identity import _pid_alive_matches, _process_create_time, process_birth
     proc = psutil.Process()
-    assert process_birth(proc) == proc.create_time()
+    assert _process_create_time() == proc.create_time()
+    if psutil.LINUX:
+        assert process_birth(proc) == proc._proc.create_time(monotonic=True)
+    else:
+        assert process_birth(proc) == proc.create_time()
     assert _pid_alive_matches(os.getpid(), proc.create_time(), strict=True) is True
     assert get_process_start_time(os.getpid()) is not None
