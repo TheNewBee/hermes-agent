@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import run_agent  # noqa: F401 -- settle bootstrap recovery before the home-I/O guard
 from gateway.session_contract import Principal, SessionRef
 from tests.waiting import wait_until
 

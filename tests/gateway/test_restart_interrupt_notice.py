@@ -14,6 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import run_agent  # noqa: F401 -- settle bootstrap recovery before the home-I/O guard
 from gateway.session_settlement_recovery import (
     RESTART_INTERRUPT_NOTICE,
     SHUTDOWN_INTERRUPT_NOTICE,
