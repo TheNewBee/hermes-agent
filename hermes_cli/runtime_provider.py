@@ -399,6 +399,31 @@ def _anthropic_cfg_base_url(model_cfg: dict[str, Any]) -> str:
     return cfg_base_url if _anthropic_base_url_override_ok(cfg_base_url) else ""
 
 
+def _anthropic_pool_cooldown_message() -> Optional[str]:
+    """Rate-limit message when every Anthropic pool entry is benched by a cooldown.
+
+    Exhausted entries keep a reset time. If the pool has no usable entry but at least one
+    entry has a reset time, the limit lifts on its own; reporting that as missing credentials
+    sends the user to re-authenticate for nothing (2026-12-06: cron showed blocked_config
+    while anthropic-oauth-2 was in a 429 cooldown).
+    """
+    import time
+    try:
+        from agent.credential_pool import _exhausted_until, load_pool
+        pool = load_pool("anthropic")
+        entries = pool.entries()
+        if not entries or pool.has_available():
+            return None
+        resets = [t for t in (_exhausted_until(e) for e in entries) if t is not None]
+    except Exception:
+        return None
+    if not resets:
+        return None
+    until = time.strftime("%Y-%m-%d %H:%M %Z", time.localtime(min(resets)))
+    return (f"Anthropic credentials are rate-limited until {until}; they recover on their own "
+            "(see `hermes auth list`).")
+
+
 def _anthropic_token_or_raise(*, model: str | None = None) -> str:
     from agent.anthropic_credentials import resolve_anthropic_token
     token = resolve_anthropic_token(model=model)
@@ -408,6 +433,9 @@ def _anthropic_token_or_raise(*, model: str | None = None) -> str:
         if model and resolve_anthropic_token():
             raise AuthError(f"Anthropic credentials are rate-limited for {model}; "
                             "other Claude models remain available (see `hermes auth list`).")
+        cooldown = _anthropic_pool_cooldown_message()
+        if cooldown:
+            raise AuthError(cooldown)
         raise AuthError(_NO_ANTHROPIC_CREDENTIALS_MSG)
     return token
 
