@@ -2,6 +2,7 @@
 rotation) without a second receipt, and is still refused for anything but the verified successor."""
 import pytest
 
+import run_agent  # noqa: F401  (bootstrap before home_io_guard)
 from agent.runtime_session_store import RuntimeSessionStore, WorkerPersistenceError
 from hermes_state import SessionDB
 from hermes_state_runtime import (adopt_worker_execution, begin_runtime_epoch,

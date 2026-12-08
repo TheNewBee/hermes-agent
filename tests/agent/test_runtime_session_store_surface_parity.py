@@ -9,6 +9,7 @@ import re
 
 import pytest
 
+import run_agent  # noqa: F401  (bootstrap before home_io_guard)
 from agent.runtime_session_store import RuntimeSessionStore
 from hermes_state import SessionDB
 from hermes_state_runtime import begin_runtime_epoch, mutate_worker_execution, register_worker_execution
